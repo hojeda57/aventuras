@@ -16,6 +16,8 @@ const NIVELES_INGLES = {
   1: { titulo: "Escuchar y mirar", emoji: "🎧", tipos: ["escuchar", "ver"], opciones: 3 },
   2: { titulo: "¿Cómo se dice?", emoji: "💬", tipos: ["escuchar", "ver", "traducir"], opciones: 4 },
   3: { titulo: "Completar letras", emoji: "✏️", tipos: ["ver", "traducir", "completar"], opciones: 4 },
+  4: { titulo: "Escribir más letras", emoji: "⌨️", tipos: ["traducir", "completar", "escribir"], opciones: 4 },
+  5: { titulo: "Dictado", emoji: "📝", tipos: ["dictado", "escribir", "traducir"], opciones: 4 },
 };
 const FESTEJOS = ["globos", "cohetes", "estrellas", "confeti"];
 
@@ -63,7 +65,7 @@ function pantallaElegir() {
     <p class="text-center font-body-lg text-body-lg text-on-surface-variant mb-space-lg">Let's play! ¿Qué querés aprender hoy?</p>
 
     <div class="flex justify-center gap-space-sm mb-space-lg flex-wrap" role="group" aria-label="Nivel">
-      ${[1, 2, 3].map((n) => {
+      ${[1, 2, 3, 4, 5].map((n) => {
         const bloqueado = false, m = NIVELES_INGLES[n];
         return `<button type="button" data-nivel="${n}" ${bloqueado ? "disabled" : ""} aria-pressed="${e.nivel === n}"
           class="btn-tactil px-5 py-3 rounded-full font-label-lg text-label-lg shadow-[0_4px_0_0_rgba(0,0,0,0.1)]
@@ -502,7 +504,7 @@ async function pantallaFin() {
 }
 
 // ------------------------------------------------------------------ juegos para escribir (teclado de letras)
-const TIPOS_TECLADO = ["contar", "eprenda", "ecolor", "enumero"];
+const TIPOS_TECLADO = ["contar", "eprenda", "ecolor", "enumero", "dictado"];
 const COLORES_DIBUJO = ["#e53935", "#1e88e5", "#43a047", "#fdd835", "#fb8c00", "#8e24aa", "#f48fb1", "#6d4c41", "#81d4fa"];
 const NUMEROS_EN = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
   "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
@@ -526,6 +528,7 @@ const FILTROS_ESCRIBIR = {
 };
 
 const CONSIGNAS_TECLADO = {
+  dictado: { texto: "📝 Escuchá y escribí la palabra en inglés", voz: () => hablarIngles(e.ej?.v?.en || "") },
   eprenda: { texto: "✏️ ¿Qué prenda es? Escribila en inglés", voz: () => hablar("¿Qué prenda es? Escribila en inglés") },
   ecolor:  { texto: "🎨 ¿De qué color es? Escribilo en inglés", voz: () => hablar("¿De qué color es? Escribilo en inglés") },
   enumero: { texto: "🔢 ¿Cuántas hay? Escribí el número en inglés", voz: () => hablar("Contá cuántas hay y escribí el número en inglés") },
@@ -544,6 +547,7 @@ const campo = (respuesta, etiqueta) => ({ respuesta: respuesta.toUpperCase(), et
 function armarEscritura(v, tipo) {
   const base = { tipo: "teclado", sub: tipo, v, actual: 0 };
   const prendas = e.vocab.filter(conDibujo), colores = coloresVocab();
+  if (tipo === "dictado") return { ...base, escena: visual(v), campos: [campo(v.en, "")] };   // escucha, mira y escribe toda la palabra
   if (tipo === "eprenda") {
     return { ...base, escena: prendaSVG(v.dibujo, azar(colores)?.color || colorDe(v), 190), campos: [campo(v.en, "")] };
   }

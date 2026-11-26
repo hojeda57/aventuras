@@ -44,7 +44,7 @@ function pantallaElegir() {
     <p class="text-center font-body-lg text-body-lg text-on-surface-variant mb-space-lg">Elegí el nivel y la aventura</p>
 
     <div class="flex justify-center gap-space-sm mb-space-lg flex-wrap" role="group" aria-label="Nivel">
-      ${[1, 2, 3].map((n) => {
+      ${[1, 2, 3, 4, 5].map((n) => {
         const bloqueado = n > desbloqueado;
         return `<button type="button" data-nivel="${n}" ${bloqueado ? "disabled" : ""} aria-pressed="${e.nivel === n}"
           class="btn-tactil min-w-[130px] px-5 py-3 rounded-full font-headline-sm text-headline-sm shadow-[0_4px_0_0_rgba(0,0,0,0.1)]
@@ -60,7 +60,7 @@ function pantallaElegir() {
           <span class="block font-headline-md text-headline-md mt-space-sm">${m.titulo}</span>
         </button>`).join("")}
     </div>
-    ${desbloqueado < 3 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 Los niveles se abren leyendo bien ${e.progreso.aciertosParaSubir} veces en tu nivel.</p>` : ""}`;
+    ${desbloqueado < 5 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 Los niveles se abren leyendo bien ${e.progreso.aciertosParaSubir} veces en tu nivel.</p>` : ""}`;
 
   $("#app").addEventListener("click", alElegir);
 }

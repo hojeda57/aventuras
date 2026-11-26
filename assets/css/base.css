@@ -83,3 +83,6 @@ img, .billete { -webkit-user-drag: none; user-select: none; }
 .grupo-contado { outline: 4px solid #006591; outline-offset: 2px; position: relative; }
 .grupo-contado::after { content: attr(data-total); position: absolute; top: -14px; right: -10px; min-width: 34px; height: 34px; padding: 0 6px;
   border-radius: 9999px; background: #006591; color: #fff; font: 700 18px/34px Quicksand, sans-serif; text-align: center; }
+
+/* Imprenta mayúscula también en los botones (los navegadores no la heredan en botones) */
+.uppercase button, .uppercase summary { text-transform: uppercase; }

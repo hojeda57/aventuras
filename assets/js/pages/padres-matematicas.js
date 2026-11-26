@@ -114,7 +114,7 @@ function renderTabs() {
 }
 
 function renderNivel() {
-  const opciones = [[null, "Todos"], [1, "Nivel 1 (hasta 5)"], [2, "Nivel 2 (hasta 10)"], [3, "Nivel 3 (hasta 20)"]];
+  const opciones = [[null, "Todos"], [1, "Nivel 1 (hasta 5)"], [2, "Nivel 2 (hasta 10)"], [3, "Nivel 3 (hasta 20)"], [4, "Nivel 4 (hasta 50)"], [5, "Nivel 5 (hasta 100)"]];
   $("#filtroNivel").innerHTML = opciones.map(([n, label]) => `
     <button type="button" data-nivel="${n ?? ""}" aria-pressed="${estado.nivel === n}"
       class="px-3 py-1 rounded-full font-label-sm text-label-sm ${estado.nivel === n ? "bg-surface-container-lowest text-on-surface shadow-sm" : "text-on-surface-variant hover:text-on-surface"}">${label}</button>`).join("");
@@ -264,7 +264,7 @@ function pintarNumeros() {
     ? contador("a", "Cantidad") + res
     : contador("a", "Primer grupo") + signo + contador("b", "Segundo grupo") + res;
   const auto = nivelDe({ ...f, nivel: null });
-  $("#numerosAviso").innerHTML = `Nivel: ${[null, 1, 2, 3].map((n) => `<button type="button" data-nivel-reto="${n ?? ""}"
+  $("#numerosAviso").innerHTML = `Nivel: ${[null, 1, 2, 3, 4, 5].map((n) => `<button type="button" data-nivel-reto="${n ?? ""}"
     class="px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${f.nivel === n ? "bg-secondary text-on-secondary" : "bg-surface-container-low"}">${n ? `N${n}` : `Auto (N${auto})`}</button>`).join(" ")}
     <span class="block mt-1">Los problemas con historia van mejor en N3.</span>`;
 }

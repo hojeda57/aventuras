@@ -14,6 +14,10 @@ const NIVELES = {
        fondo: "bg-[linear-gradient(160deg,#ede9fe,#c4b5fd)]" },
   3: { titulo: "Desafío de las tablas", detalle: "Todas las tablas y problemas", emoji: "🏆", tablas: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], maxA: 10,
        fondo: "bg-[linear-gradient(160deg,#ffddb8,#ffb95f)]" },
+  4: { titulo: "Tablas grandes", detalle: "Tablas del 6, 7, 8 y 9", emoji: "🚀", tablas: [6, 7, 8, 9], maxA: 10,
+       fondo: "bg-[linear-gradient(160deg,#e0f2fe,#7dd3fc)]" },
+  5: { titulo: "Maestro de las tablas", detalle: "Todas: ¿qué número falta? y problemas", emoji: "👑", tablas: [2, 3, 4, 5, 6, 7, 8, 9, 10], maxA: 10,
+       fondo: "bg-[linear-gradient(160deg,#fef9c3,#fde047)]" },
 };
 const POR_SESION = 6;
 const ELOGIOS = ["¡Muy bien, {n}! ¡Es correcto!", "¡Sos {un} {genia} de las tablas!", "¡Excelente, {n}!", "¡Bravo! ¡Lo sabías!", "¡Perfecto, {n}!"];
@@ -49,8 +53,8 @@ function pantallaElegir() {
   $("#app").innerHTML = `
     <h1 class="font-headline-xl-mobile text-headline-xl-mobile sm:font-headline-xl sm:text-headline-xl text-center">🗼 Torre de las Tablas</h1>
     <p class="text-center font-body-lg text-body-lg text-on-surface-variant mb-space-lg">¡Aprendé a multiplicar jugando!</p>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-lg">
-      ${[1, 2, 3].map((n) => {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+      ${[1, 2, 3, 4, 5].map((n) => {
         const m = NIVELES[n], bloqueado = n > desbloqueado;
         return `<button type="button" data-nivel="${n}" ${bloqueado ? "disabled" : ""}
           class="btn-tactil rounded-[2.5rem] p-space-lg ${m.fondo} shadow-[0_6px_0_0_rgba(0,0,0,0.12)] text-center ${bloqueado ? "opacity-50 grayscale cursor-not-allowed" : "hover:-translate-y-1 transition-transform"}">
@@ -66,7 +70,7 @@ function pantallaElegir() {
       <span class="text-left"><span class="block font-headline-md text-headline-md">Tarjetas para estudiar</span>
       <span class="block font-body-md text-body-md text-on-surface-variant">Mirá cada tabla y dá vuelta las tarjetas</span></span>
     </button>
-    ${desbloqueado < 3 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} respuestas correctas en tu nivel.</p>` : ""}`;
+    ${desbloqueado < 5 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} respuestas correctas en tu nivel.</p>` : ""}`;
   $$("[data-nivel]").forEach((b) => b.addEventListener("click", () => { e.nivel = Number(b.dataset.nivel); empezar(); }));
   $("#btnEstudiar").addEventListener("click", () => { sonido.tap(); pantallaEstudiar(); });
 }
@@ -145,12 +149,12 @@ function armar(t) {
   const cfg = NIVELES[e.nivel];
   const a = entre(1, cfg.maxA), b = t.tabla, res = a * b;
   if (e.nivel === 1) return { tipo: "grupos", t, a, b, res };
-  if (e.nivel === 2) {
+  if (e.nivel === 2 || (e.nivel === 4 && Math.random() < 0.4)) {
     const op = new Set([res]);
     for (const x of mezclar([res + b, res - b, a * (b + 1), res + 1, res + 2])) { if (op.size === 3) break; if (x > 0) op.add(x); }
     return { tipo: "tarjeta", t, a, b, res, opciones: mezclar([...op]) };
   }
-  const tipo = azar(["cuenta", "cuenta", "falta", "problema"]);
+  const tipo = azar(e.nivel === 4 ? ["cuenta"] : e.nivel === 5 ? ["cuenta", "falta", "falta", "problema"] : ["cuenta", "cuenta", "falta", "problema"]);
   if (tipo === "falta") return { tipo, t, a, b, res, respuesta: a };
   if (tipo === "problema") return { tipo, t, a, b, res, texto: azar(PROBLEMAS)(a, b) };
   return { tipo, t, a, b, res };

@@ -5,12 +5,16 @@ import { verifyAsync } from "../vendor/noble-ed25519.js";
 import { CLAVE_PUBLICA } from "../clave_publica.js";
 
 const RAIZ = new URL("../../../", import.meta.url); // carpeta raíz de la app (donde está index.html)
-const VERSION = "1.6.0";
-const COLECCIONES = ["lectura", "matematicas", "ingles", "billetes", "productos", "tablas", "juegos", "palabras"];
-const AREAS = { lectura: "lectura", mate: "matematicas", ingles: "ingles", kiosco: "productos", multi: "tablas", pensar: "juegos" };
-const CONTADOR = { lectura: ["lectura", "dominada"], matematicas: ["mate", "superado"], ingles: ["ingles", "dominada"], productos: ["kiosco", "dominada"], tablas: ["multi", "dominada"], juegos: ["pensar", "dominada"] };
-const CLAVE_NIVEL = { lectura: "nivelLectura", mate: "nivelMate", ingles: "nivelIngles", kiosco: "nivelKiosco", multi: "nivelMulti", pensar: "nivelPensar" };
+const VERSION = "1.7.0";
+const COLECCIONES = ["lectura", "matematicas", "ingles", "billetes", "productos", "tablas", "juegos", "palabras", "problemas", "comprension"];
+const AREAS = { lectura: "lectura", mate: "matematicas", ingles: "ingles", kiosco: "productos", multi: "tablas", pensar: "juegos",
+  problemas: "problemas", comprension: "comprension" };
+const CONTADOR = { lectura: ["lectura", "dominada"], matematicas: ["mate", "superado"], ingles: ["ingles", "dominada"], productos: ["kiosco", "dominada"], tablas: ["multi", "dominada"], juegos: ["pensar", "dominada"],
+  problemas: ["problemas", "dominada"], comprension: ["comprension", "dominada"] };
+const CLAVE_NIVEL = { lectura: "nivelLectura", mate: "nivelMate", ingles: "nivelIngles", kiosco: "nivelKiosco", multi: "nivelMulti", pensar: "nivelPensar",
+  problemas: "nivelProblemas", comprension: "nivelComprension" };
 const ACIERTOS_PARA_SUBIR = 8;
+const MAX_NIVEL = 5;
 const PUNTOS_LECTURA = { palabra: 10, frase: 15, cuento: 30 };
 const EDICION_POR_DEFECTO = { edicion: "familiar", marca: { nombre: "Aventuras", corto: "Aventuras" }, gratis: ["lectura", "mate"] };
 
@@ -88,7 +92,7 @@ const leerHistorial = async (pid) => (pid ? (await kv.get(`historial:${pid}`)) |
 
 function perfilNuevo(nombre, edad = 6, avatar = null, genero = "a") {
   return { nombre, edad, genero: genero === "o" ? "o" : "a", metaDiaria: 5, dificultadAdaptativa: true, puntos: 0,
-    nivelLectura: 1, nivelMate: 1, nivelIngles: 1, nivelKiosco: 1, nivelMulti: 1, nivelPensar: 1, avatar: avatar || { cara: "🧒", accesorio: null } };
+    nivelLectura: 1, nivelMate: 1, nivelIngles: 1, nivelKiosco: 1, nivelMulti: 1, nivelPensar: 1, nivelProblemas: 1, nivelComprension: 1, avatar: avatar || { cara: "🧒", accesorio: null } };
 }
 
 // ---------------------------------------------------------------- licencia
@@ -152,9 +156,11 @@ async function resumen() {
   (await col("productos")).forEach((k) => nombres.set(`kiosco|${k.id}`, `Comprar ${k.nombre.toLowerCase()}`));
   (await col("tablas")).forEach((t) => nombres.set(`multi|${t.id}`, `Tabla del ${t.tabla}`));
   (await col("juegos")).forEach((j) => nombres.set(`pensar|${j.id}`, `Acertijo: ${j.titulo}`));
+  (await col("problemas")).forEach((j) => nombres.set(`problemas|${j.id}`, `Desafío: ${j.titulo}`));
+  (await col("comprension")).forEach((j) => nombres.set(`comprension|${j.id}`, `Comprensión: ${j.titulo}`));
   const nombre = (e) => nombres.get(`${e.area}|${e.itemId}`) || "(eliminado)";
 
-  const aciertos = Object.fromEntries(Object.keys(AREAS).map((a) => [a, { 1: 0, 2: 0, 3: 0 }]));
+  const aciertos = Object.fromEntries(Object.keys(AREAS).map((a) => [a, { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }]));
   const fallas = new Map();
   for (const e of hist) {
     if (e.correcto) aciertos[e.area] && (aciertos[e.area][e.nivel] += 1);
@@ -172,10 +178,11 @@ async function resumen() {
     ...Object.fromEntries(Object.values(CLAVE_NIVEL).map((c) => [c, perfil[c] || 1])),
     metaDiaria: perfil.metaDiaria || 5,
     hoy: hist.filter((e) => e.fecha === hoy && e.correcto).length,
-    racha: racha(hist), aciertosParaSubir: ACIERTOS_PARA_SUBIR, aciertosPorNivel: aciertos, semana,
+    racha: racha(hist), aciertosParaSubir: ACIERTOS_PARA_SUBIR, maxNivel: MAX_NIVEL, aciertosPorNivel: aciertos, semana,
     porcentajes: {
       lectura: pct(hist.filter((e) => e.area === "lectura")), ingles: pct(hist.filter((e) => e.area === "ingles")),
       kiosco: pct(hist.filter((e) => e.area === "kiosco")), multi: pct(hist.filter((e) => e.area === "multi")), pensar: pct(hist.filter((e) => e.area === "pensar")),
+      problemas: pct(hist.filter((e) => e.area === "problemas")), comprension: pct(hist.filter((e) => e.area === "comprension")),
       suma: pct(mate.filter((e) => e.operacion === "suma")), resta: pct(mate.filter((e) => e.operacion === "resta")),
       contar: pct(mate.filter((e) => e.operacion === "contar")),
     },
@@ -198,7 +205,7 @@ async function registrar(area, itemId, correcto, nivelPedido) {
   const item = ((await kv.get(`col:${AREAS[area]}`)) || []).find((i) => i.id === itemId) || falla("No existe ese ejercicio");
   let nivel, puntos;
   if (area === "lectura") { nivel = item.nivel || 1; puntos = (PUNTOS_LECTURA[item.tipo] || 10) + 5 * (nivel - 1); }
-  else if (area === "ingles" || area === "kiosco" || area === "multi" || area === "pensar") {
+  else if (["ingles", "kiosco", "multi", "pensar", "problemas", "comprension"].includes(area)) {
     const tope = perfil[CLAVE_NIVEL[area]] || 1;
     nivel = Math.max(1, Math.min(Number(nivelPedido) || tope, tope)); puntos = 10 + 5 * (nivel - 1);
   } else { nivel = nivelMate(item); puntos = item.puntos || 10; }
@@ -216,7 +223,7 @@ async function registrar(area, itemId, correcto, nivelPedido) {
     perfil.puntos = (perfil.puntos || 0) + puntos;
     const actual = perfil[clave] || 1;
     const aciertos = hist.filter((e) => e.area === area && e.correcto && e.nivel === actual).length;
-    if (perfil.dificultadAdaptativa !== false && nivel === actual && actual < 3 && aciertos >= ACIERTOS_PARA_SUBIR) {
+    if (perfil.dificultadAdaptativa !== false && nivel === actual && actual < MAX_NIVEL && aciertos >= ACIERTOS_PARA_SUBIR) {
       perfil[clave] = actual + 1; subio = true;
     }
     await kv.set(`perfil:${pid}`, perfil);
@@ -333,4 +340,16 @@ export const api = {
 };
 
 // Instalación y funcionamiento sin conexión
-if ("serviceWorker" in navigator) navigator.serviceWorker.register(new URL("sw.js", RAIZ)).catch(() => {});
+if ("serviceWorker" in navigator) {
+  const habiaVersion = !!navigator.serviceWorker.controller;
+  let recargando = false;
+  // Cuando llega una versión nueva, la app se recarga sola una vez para mostrarla
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!habiaVersion || recargando) return;
+    recargando = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register(new URL("sw.js", RAIZ), { updateViaCache: "none" })
+    .then((reg) => reg.update().catch(() => {}))   // busca actualizaciones cada vez que se abre
+    .catch(() => {});
+}

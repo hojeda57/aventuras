@@ -11,6 +11,8 @@ export const NIVELES = {
   1: { label: "Nivel 1", desc: "Inicial",  marca: "★",   badge: "bg-tertiary-fixed text-on-tertiary-fixed" },
   2: { label: "Nivel 2", desc: "Medio",    marca: "★★",  badge: "bg-primary-fixed text-on-primary-fixed" },
   3: { label: "Nivel 3", desc: "Avanzado", marca: "★★★", badge: "bg-secondary-fixed text-on-secondary-fixed" },
+  4: { label: "Nivel 4", desc: "Experto", marca: "★★★★", badge: "bg-[#ede9fe] text-[#4c1d95]" },
+  5: { label: "Nivel 5", desc: "Súper lector", marca: "★★★★★", badge: "bg-[#fce7f3] text-[#831843]" },
 };
 
 export const TIPOS_LECTURA = {
@@ -127,5 +129,7 @@ export const NIVELES_KIOSCO = {
   1: { titulo: "Conocer los billetes", emoji: "💵", tipos: ["reconocer", "pagarUno"], maxBillete: 500 },
   2: { titulo: "Juntar plata", emoji: "🪙", tipos: ["juntar", "juntar", "pagarUno"], maxBillete: 500, maxTotal: 1000 },
   3: { titulo: "El vuelto", emoji: "🧾", tipos: ["vuelto", "alcanza", "juntar"], maxBillete: 1000, maxTotal: 1000 },
+  4: { titulo: "Billetes grandes", emoji: "💰", tipos: ["juntar", "vuelto", "alcanza"], maxBillete: 2000, maxTotal: 5000 },
+  5: { titulo: "Súper comprador", emoji: "🛒", tipos: ["vuelto", "juntar", "alcanza"], maxBillete: 20000, maxTotal: 20000 },
 };
 export const GRACIAS_KIOSCO = ["¡Gracias! Acá tenés tu {p}.", "¡Justo! Tomá tu {p}.", "¡Perfecto! Que disfrutes tu {p}."];

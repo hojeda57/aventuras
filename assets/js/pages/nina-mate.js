@@ -13,6 +13,8 @@ const NIVELES_MATE = {
   1: { titulo: "Contar y sumar", detalle: "Hasta el 5", emoji: "🍎", fondo: "bg-[linear-gradient(160deg,#6ffbbe,#4edea3)]" },
   2: { titulo: "Cuentas", detalle: "Hasta el 10", emoji: "🚗", fondo: "bg-[linear-gradient(160deg,#c9e6ff,#89ceff)]" },
   3: { titulo: "Problemas", detalle: "Pensar y resolver", emoji: "🧩", fondo: "bg-[linear-gradient(160deg,#ffddb8,#ffb95f)]" },
+  4: { titulo: "Decenas", detalle: "Hasta el 50", emoji: "🧱", fondo: "bg-[linear-gradient(160deg,#ede9fe,#c4b5fd)]" },
+  5: { titulo: "Hasta el 100", detalle: "Números grandes", emoji: "💯", fondo: "bg-[linear-gradient(160deg,#ffe0f0,#f9a8d4)]" },
 };
 const POR_SESION = 5;
 const INTENTOS_MAX = 3;
@@ -44,8 +46,8 @@ function pantallaElegir() {
   $("#app").innerHTML = `
     <h1 class="font-headline-xl-mobile text-headline-xl-mobile sm:font-headline-xl sm:text-headline-xl text-center">⛰️ Montaña de las Cuentas</h1>
     <p class="text-center font-body-lg text-body-lg text-on-surface-variant mb-space-lg">Elegí hasta dónde querés escalar</p>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-lg">
-      ${[1, 2, 3].map((n) => {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+      ${[1, 2, 3, 4, 5].map((n) => {
         const m = NIVELES_MATE[n], bloqueado = n > desbloqueado;
         return `<button type="button" data-nivel="${n}" ${bloqueado ? "disabled" : ""}
           class="btn-tactil rounded-[2.5rem] p-space-lg ${m.fondo} shadow-[0_6px_0_0_rgba(0,0,0,0.12)] text-center ${bloqueado ? "opacity-50 grayscale cursor-not-allowed" : "hover:-translate-y-1 transition-transform"}">
@@ -56,7 +58,7 @@ function pantallaElegir() {
         </button>`;
       }).join("")}
     </div>
-    ${desbloqueado < 3 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} respuestas correctas en tu nivel.</p>` : ""}`;
+    ${desbloqueado < 5 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} respuestas correctas en tu nivel.</p>` : ""}`;
   $$("[data-nivel]").forEach((b) => b.addEventListener("click", () => { e.nivel = Number(b.dataset.nivel); empezar(); }));
 }
 
@@ -78,7 +80,21 @@ async function empezar() {
 }
 
 // ------------------------------------------------------------------ juego
+// Para números grandes: barritas de 10 y cubitos sueltos (como los bloques de la escuela)
+function decenas(n, color = "#60a5fa") {
+  const barra = `<span class="inline-flex flex-col gap-[2px] p-[3px] rounded-md bg-white/70">${Array.from({ length: 10 }, () => `<span class="block w-4 h-[9px] rounded-sm" style="background:${color}"></span>`).join("")}</span>`;
+  const cubo = `<span class="inline-block w-4 h-4 rounded-sm self-end" style="background:${color}"></span>`;
+  return `<div class="flex flex-wrap items-end justify-center gap-1 p-space-sm rounded-[1.5rem] bg-surface-container-low max-w-[360px]">
+    ${Array.from({ length: Math.floor(n / 10) }, () => barra).join("")}<span class="inline-flex flex-wrap gap-[3px] max-w-[60px] self-end">${Array.from({ length: n % 10 }, () => cubo).join("")}</span></div>`;
+}
+
 function objetos(r) {
+  if (Math.max(r.a, r.b || 0, resultado(r)) > 20) {
+    const signo = (s) => `<span class="text-[48px] font-bold text-secondary">${s}</span>`;
+    if (r.operacion === "suma") return decenas(r.a) + signo("+") + decenas(r.b, "#f59e0b");
+    if (r.operacion === "resta") return decenas(r.a) + signo("−") + decenas(r.b, "#f43f5e");
+    return decenas(r.a);
+  }
   const obj = (emoji, extra = "") => `<button type="button" class="objeto relative text-[44px] sm:text-[52px] leading-none p-1 rounded-[1rem] transition-transform ${extra}" aria-label="objeto">${esc(emoji)}</button>`;
   const grupo = (html, n) => `<div class="flex flex-wrap justify-center gap-1 p-space-sm rounded-[1.5rem] bg-surface-container-low max-w-[340px]">${html}</div>`;
   const rep = (emoji, n, extra) => Array.from({ length: n }, () => obj(emoji, extra)).join("");
@@ -112,8 +128,8 @@ function pantallaJuego() {
         </div>
         <div id="objetos" class="flex flex-wrap items-center justify-center gap-space-sm my-space-lg">${objetos(r)}</div>
         ${r.operacion === "resta" ? `<p class="font-label-lg text-label-lg text-on-surface-variant -mt-2 mb-2">💨 ${r.b} se van</p>` : ""}
-        ${e.nivel < 3 && cuenta ? `<p class="text-[40px] font-bold tracking-wide text-on-surface-variant">${cuenta}</p>` : ""}
-        <p id="estado" class="font-headline-sm text-headline-sm min-h-[32px] mt-space-sm" aria-live="polite">Tocá los dibujos para contar 👆</p>
+        ${e.nivel !== 3 && cuenta ? `<p class="text-[40px] font-bold tracking-wide text-on-surface-variant">${cuenta}</p>` : ""}
+        <p id="estado" class="font-headline-sm text-headline-sm min-h-[32px] mt-space-sm" aria-live="polite">${Math.max(r.a, r.b || 0, resultado(r)) > 20 ? "🧱 Cada barrita vale 10 y cada cubito vale 1" : "Tocá los dibujos para contar 👆"}</p>
       </article>
 
       <div class="lg:col-span-2 bg-white rounded-[2.5rem] shadow-[0_8px_0_0_#dee8ff] p-space-lg">

@@ -14,6 +14,10 @@ const NIVELES = {
        juegos: ["letra-inicial", "buscar-letra", "no-va", "que-sigue"], fondo: "bg-[linear-gradient(160deg,#fef9c3,#fde047)]" },
   3: { titulo: "Grandes pensadores", detalle: "Ordenar letras, rimas y patrones difíciles", emoji: "🦉",
        juegos: ["ordenar", "rima", "que-sigue", "buscar-letra"], fondo: "bg-[linear-gradient(160deg,#e0e7ff,#a5b4fc)]" },
+  4: { titulo: "Súper detectives", detalle: "Palabras más largas y patrones de 4", emoji: "🕵️",
+       juegos: ["ordenar", "rima", "que-sigue", "no-va"], fondo: "bg-[linear-gradient(160deg,#ffe4e6,#fda4af)]" },
+  5: { titulo: "Genios del bosque", detalle: "Palabras largas y los patrones más difíciles", emoji: "🧙",
+       juegos: ["ordenar", "que-sigue", "buscar-letra", "rima"], fondo: "bg-[linear-gradient(160deg,#fef3c7,#fcd34d)]" },
 };
 const POR_SESION = 6;
 const VOCALES = ["A", "E", "I", "O", "U"];
@@ -50,8 +54,8 @@ function pantallaElegir() {
   $("#app").innerHTML = `
     <h1 class="font-headline-xl-mobile text-headline-xl-mobile sm:font-headline-xl sm:text-headline-xl text-center">🧠 Bosque de los Acertijos</h1>
     <p class="text-center font-body-lg text-body-lg text-on-surface-variant mb-space-lg">¡Juegos para pensar y descubrir!</p>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-lg">
-      ${[1, 2, 3].map((n) => {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+      ${[1, 2, 3, 4, 5].map((n) => {
         const m = NIVELES[n], bloqueado = n > desbloqueado;
         return `<button type="button" data-nivel="${n}" ${bloqueado ? "disabled" : ""}
           class="btn-tactil rounded-[2.5rem] p-space-lg ${m.fondo} shadow-[0_6px_0_0_rgba(0,0,0,0.12)] text-center ${bloqueado ? "opacity-50 grayscale cursor-not-allowed" : "hover:-translate-y-1 transition-transform"}">
@@ -63,7 +67,7 @@ function pantallaElegir() {
         </button>`;
       }).join("")}
     </div>
-    ${desbloqueado < 3 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} acertijos resueltos en tu nivel.</p>` : ""}`;
+    ${desbloqueado < 5 ? `<p class="text-center mt-space-lg font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} acertijos resueltos en tu nivel.</p>` : ""}`;
   $$("[data-nivel]").forEach((b) => b.addEventListener("click", () => { e.nivel = Number(b.dataset.nivel); empezar(); }));
 }
 
@@ -90,8 +94,8 @@ function armar(tipo) {
   if (tipo === "buscar-letra") {
     const candidatas = (n === 1 ? ["A", "O", "E"] : CONSONANTES).filter((l) => P.filter((p) => inicial(p) === l).length >= 2);
     const letra = azar(candidatas);
-    const buenas = mezclar(P.filter((p) => inicial(p) === letra)).slice(0, n === 3 ? 3 : 2);
-    const malas = mezclar(P.filter((p) => inicial(p) !== letra)).slice(0, (n === 3 ? 8 : 6) - buenas.length);
+    const buenas = mezclar(P.filter((p) => inicial(p) === letra)).slice(0, n >= 3 ? 3 : 2);
+    const malas = mezclar(P.filter((p) => inicial(p) !== letra)).slice(0, (n >= 3 ? 8 : 6) - buenas.length);
     return { tipo, letra, cartas: mezclar([...buenas, ...malas]), buenas: new Set(buenas.map((b) => b.id)),
       voz: `Tocá todos los dibujos que empiezan con la letra ${letra}. Cuando termines, tocá listo.` };
   }
@@ -107,7 +111,8 @@ function armar(tipo) {
   }
   if (tipo === "que-sigue") {
     const figs = mezclar(FIGURAS);
-    const molde = n === 1 ? [0, 1] : n === 2 ? azar([[0, 1, 2], [0, 0, 1]]) : azar([[0, 1, 1], [0, 1, 2, 3], [0, 0, 1, 1]]);
+    const molde = n === 1 ? [0, 1] : n === 2 ? azar([[0, 1, 2], [0, 0, 1]]) : n === 3 ? azar([[0, 1, 1], [0, 1, 2, 3], [0, 0, 1, 1]])
+      : n === 4 ? azar([[0, 1, 2, 1], [0, 0, 1, 2], [0, 1, 2, 3], [0, 1, 1, 2]]) : azar([[0, 1, 2, 3, 4], [0, 0, 1, 1, 2], [0, 1, 2, 2, 1], [0, 1, 0, 2]]);
     const largo = molde.length * (n === 1 ? 3 : 2) + 1;
     const serie = Array.from({ length: largo }, (_, i) => figs[molde[i % molde.length]]);
     const ok = serie.pop();
@@ -116,7 +121,9 @@ function armar(tipo) {
     return { tipo, serie, ok, opciones, voz: "Mirá bien la fila. ¿Qué dibujo sigue?" };
   }
   if (tipo === "ordenar") {
-    const cortas = P.filter((p) => p.palabra.length >= 3 && p.palabra.length <= 5 && sinTilde(p.palabra) === p.palabra && !p.palabra.includes("LL"));
+    const [minL, maxL] = n <= 3 ? [3, 5] : n === 4 ? [5, 6] : [6, 9];   // más letras en los niveles altos
+    const aptas = (a, b) => P.filter((p) => p.palabra.length >= a && p.palabra.length <= b && sinTilde(p.palabra) === p.palabra && !p.palabra.includes("LL"));
+    const cortas = aptas(minL, maxL).length ? aptas(minL, maxL) : aptas(3, 9);
     const p = azar(cortas);
     let fichas;
     do { fichas = mezclar([...p.palabra]); } while (fichas.join("") === p.palabra);

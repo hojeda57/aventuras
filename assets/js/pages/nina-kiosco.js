@@ -43,9 +43,9 @@ function pantallaElegir() {
       <div class="p-space-lg text-center">
         <h1 class="font-headline-xl-mobile text-headline-xl-mobile sm:font-headline-xl sm:text-headline-xl">🏪 El Kiosco de ${esc(nombre())}</h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant">¡Vamos de compras! Aprendé cuánto vale cada billete.</p>
-        <div class="flex justify-center gap-2 flex-wrap my-space-md">${e.billetes.filter((b) => b.valor <= 1000).map((b) => billeteHTML(b, { tam: "sm" })).join("")}</div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md mt-space-md">
-          ${[1, 2, 3].map((n) => {
+        <div class="flex justify-center gap-2 flex-wrap my-space-md">${e.billetes.filter((b) => b.valor <= 2000).map((b) => billeteHTML(b, { tam: "sm" })).join("")}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md mt-space-md">
+          ${[1, 2, 3, 4, 5].map((n) => {
             const m = NIVELES_KIOSCO[n], bloqueado = n > desbloqueado;
             return `<button type="button" data-nivel="${n}" ${bloqueado ? "disabled" : ""}
               class="btn-tactil rounded-[2rem] p-space-md shadow-[0_6px_0_0_rgba(0,0,0,0.1)] ${bloqueado ? "bg-surface-container opacity-60 cursor-not-allowed" : "bg-[linear-gradient(160deg,#fff3c4,#ffddb8)] hover:-translate-y-1 transition-transform"}">
@@ -55,7 +55,7 @@ function pantallaElegir() {
             </button>`;
           }).join("")}
         </div>
-        ${desbloqueado < 3 ? `<p class="mt-space-md font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} compras correctas en tu nivel.</p>` : ""}
+        ${desbloqueado < 5 ? `<p class="mt-space-md font-label-lg text-label-lg text-on-surface-variant">🔒 El nivel siguiente se abre con ${e.progreso.aciertosParaSubir} compras correctas en tu nivel.</p>` : ""}
       </div>
     </section>`;
   $$("[data-nivel]").forEach((b) => b.addEventListener("click", () => { e.nivel = Number(b.dataset.nivel); empezar(); }));
@@ -85,7 +85,7 @@ function armarEjercicio(producto) {
   if (tipo === "vuelto") {
     const grandes = e.billetes.map((b) => b.valor).filter((v) => v >= 50 && v <= Math.max(1000, cfg.maxBillete));
     const pago = azar(grandes.length ? grandes : [100]);
-    const paso = pago >= 500 ? 100 : pago >= 100 ? 10 : 10;
+    const paso = pago >= 10000 ? 1000 : pago >= 500 ? 100 : 10;
     const posibles = Array.from({ length: pago / paso - 1 }, (_, i) => (i + 1) * paso);
     const precio = azar(posibles);
     const vuelto = pago - precio;

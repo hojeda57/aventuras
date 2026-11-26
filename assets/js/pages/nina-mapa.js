@@ -6,15 +6,16 @@ import { avatarHTML, renderBarra } from "../components/nina-barra.js";
 import { hablar } from "../utils/audio.js";
 import { sonido } from "../utils/sonidos.js";
 
+const MAX = 5;
 function barraNivel(aciertos, necesarios, nivel) {
-  if (nivel >= 3 && aciertos >= necesarios)
+  if (nivel >= MAX && aciertos >= necesarios)
     return `<p class="font-label-lg text-label-lg">🏆 ¡Completaste todos los niveles!</p>`;
   const pct = Math.min(100, Math.round((aciertos / necesarios) * 100));
   return `
     <div class="h-5 rounded-full bg-white/70 overflow-hidden" role="progressbar" aria-valuenow="${aciertos}" aria-valuemax="${necesarios}">
       <div class="h-full rounded-full bg-primary-container transition-all" style="width:${pct}%"></div>
     </div>
-    <p class="font-label-md text-label-md mt-1">${aciertos} de ${necesarios} para ${nivel >= 3 ? "ganar el diploma final" : `el nivel ${nivel + 1}`}</p>`;
+    <p class="font-label-md text-label-md mt-1">${aciertos} de ${necesarios} para ${nivel >= MAX ? "ganar el diploma final" : `el nivel ${nivel + 1}`}</p>`;
 }
 
 function isla({ href, titulo, emoji, escena, fondo, nivel, aciertos, necesarios, texto, bloqueada = false }) {
@@ -157,6 +158,12 @@ async function mostrarMapa() {
       ${isla({ href: "pensar.html", titulo: "Bosque de los Acertijos", emoji: "🌳", escena: "🧠 🔤 🔁", texto: "Juegos para pensar y descubrir",
         fondo: "bg-[linear-gradient(160deg,#dcfce7,#86efac)] text-[#14532d]", nivel: progreso.nivelPensar || 1,
         aciertos: a.pensar?.[progreso.nivelPensar || 1] ?? 0, necesarios: progreso.aciertosParaSubir, bloqueada: bloq("pensar") })}
+      ${isla({ href: "problemas.html", titulo: "Cueva de los Desafíos", emoji: "🕵️", escena: "➕ ➖ ✖️", texto: "Problemas: ¿sumo, resto o multiplico?",
+        fondo: "bg-[linear-gradient(160deg,#fff7ed,#fdba74)] text-[#431407]", nivel: progreso.nivelProblemas || 1,
+        aciertos: a.problemas?.[progreso.nivelProblemas || 1] ?? 0, necesarios: progreso.aciertosParaSubir, bloqueada: bloq("problemas") })}
+      ${isla({ href: "comprension.html", titulo: "Biblioteca Mágica", emoji: "📚", escena: "📖 🤔 ✅", texto: "Leo, entiendo y sigo consignas",
+        fondo: "bg-[linear-gradient(160deg,#e0f2fe,#7dd3fc)] text-[#082f49]", nivel: progreso.nivelComprension || 1,
+        aciertos: a.comprension?.[progreso.nivelComprension || 1] ?? 0, necesarios: progreso.aciertosParaSubir, bloqueada: bloq("comprension") })}
     </section>
 
     <section class="grid grid-cols-1 md:grid-cols-2 gap-space-lg mt-space-lg">

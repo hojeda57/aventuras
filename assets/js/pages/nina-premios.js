@@ -67,17 +67,23 @@ function avatar() {
 }
 
 function diplomas() {
-  const { aciertosPorNivel: a, aciertosParaSubir: meta, nivelLectura, nivelMate, nivelIngles = 1, nivelKiosco = 1, nivelMulti = 1, nivelPensar = 1 } = e.progreso;
-  const tarjeta = (area, titulo, emoji, nivelActual) => [1, 2, 3].map((n) => {
-    const logrado = nivelActual > n || (n === 3 && a[area]["3"] >= meta);
-    const avance = n < nivelActual ? meta : n === nivelActual ? Math.min(a[area][n], meta) : 0;
-    return `<div class="rounded-[2rem] p-space-md text-center border-4 ${logrado ? "border-primary-container bg-[linear-gradient(160deg,#fff,#fff3df)]" : "border-dashed border-surface-container-high bg-white/60"}">
-      <p class="text-[56px] leading-none ${logrado ? "" : "grayscale opacity-30"}">${logrado ? "🏅" : emoji}</p>
-      <p class="font-headline-sm text-headline-sm mt-1">${titulo} · Nivel ${n}</p>
-      ${logrado ? `<p class="font-body-md text-body-md">Otorgado a ${esc(e.perfil.nombre)} ⭐</p>`
-        : `<p class="font-label-md text-label-md text-on-surface-variant">${avance} de ${meta} aciertos</p>`}
+  const p = e.progreso, a = p.aciertosPorNivel, meta = p.aciertosParaSubir, max = p.maxNivel || 5;
+  // una fila por aventura con sus 5 diplomas (uno por nivel)
+  const tarjeta = (area, titulo, emoji, nivelActual = 1) => `
+    <div class="rounded-[2rem] p-space-md bg-white/80 shadow-sm">
+      <p class="font-headline-sm text-headline-sm">${emoji} ${titulo}</p>
+      <div class="flex justify-between gap-1 mt-2">
+        ${Array.from({ length: max }, (_, k) => k + 1).map((n) => {
+          const logrado = nivelActual > n || (n === max && (a[area]?.[n] ?? 0) >= meta);
+          const avance = n === nivelActual ? Math.min(a[area]?.[n] ?? 0, meta) : 0;
+          return `<div class="flex-1 text-center rounded-[1rem] py-2 ${logrado ? "bg-[linear-gradient(160deg,#fff,#fff3df)] border-2 border-primary-container" : n === nivelActual ? "border-2 border-dashed border-primary-container" : "opacity-40"}">
+            <p class="text-[30px] leading-none ${logrado ? "" : "grayscale"}">${logrado ? "🏅" : n === nivelActual ? "🎯" : "🔒"}</p>
+            <p class="font-label-md text-label-md">N${n}</p>
+            ${n === nivelActual && !logrado ? `<p class="font-label-sm text-label-sm text-on-surface-variant">${avance}/${meta}</p>` : ""}
+          </div>`;
+        }).join("")}
+      </div>
     </div>`;
-  }).join("");
   const camino = e.perfil.caminoIngles || {};
   const temas = Object.entries(CATEGORIAS_INGLES).filter(([, c]) => c.evaluacion);
   const medalla = (gano, emoji, titulo, detalle) => `<div class="rounded-[2rem] p-space-md text-center border-4 ${gano ? "border-[#fdd835] bg-[linear-gradient(160deg,#fff,#fff8e1)]" : "border-dashed border-surface-container-high bg-white/60"}">
@@ -90,8 +96,12 @@ function diplomas() {
     ${medalla(camino.final?.prueba, "🏆", "Prueba final", camino.final?.prueba ? "⭐".repeat(camino.final.prueba) : "Con las 3 medallas")}
   </div>
   <h2 class="font-headline-md text-headline-md text-center mb-space-md">📜 Diplomas</h2>
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
-    ${tarjeta("lectura", "Lectura", "📖", nivelLectura)}${tarjeta("mate", "Números", "🔢", nivelMate)}${tarjeta("ingles", "Inglés", "🏰", nivelIngles)}${tarjeta("kiosco", "Kiosco", "🏪", nivelKiosco)}${tarjeta("multi", "Tablas", "🗼", nivelMulti)}${tarjeta("pensar", "Acertijos", "🧠", nivelPensar)}
+  <p class="text-center font-body-md text-body-md text-on-surface-variant mb-space-md">🏅 = diploma ganado · 🎯 = el nivel donde estás jugando</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+    ${tarjeta("lectura", "Lectura", "📖", p.nivelLectura)}${tarjeta("mate", "Números", "🔢", p.nivelMate)}
+    ${tarjeta("ingles", "Inglés", "🏰", p.nivelIngles)}${tarjeta("kiosco", "Kiosco", "🏪", p.nivelKiosco)}
+    ${tarjeta("multi", "Tablas", "🗼", p.nivelMulti)}${tarjeta("pensar", "Acertijos", "🧠", p.nivelPensar)}
+    ${tarjeta("problemas", "Desafíos", "🕵️", p.nivelProblemas)}${tarjeta("comprension", "Comprensión", "📚", p.nivelComprension)}
   </div>`;
 }
 

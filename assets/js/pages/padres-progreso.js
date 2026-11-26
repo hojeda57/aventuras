@@ -37,11 +37,11 @@ function nivelArea(area, clave, titulo) {
       <div class="flex items-center gap-1" role="group" aria-label="Cambiar nivel de ${titulo}">
         <button type="button" data-nivel="${clave}" data-delta="-1" ${n <= 1 ? "disabled" : ""} aria-label="Bajar nivel" class="w-9 h-9 rounded-full bg-surface-container disabled:opacity-30">−</button>
         <span class="px-3 font-label-lg text-label-lg">Nivel ${n}</span>
-        <button type="button" data-nivel="${clave}" data-delta="1" ${n >= 3 ? "disabled" : ""} aria-label="Subir nivel" class="w-9 h-9 rounded-full bg-surface-container disabled:opacity-30">+</button>
+        <button type="button" data-nivel="${clave}" data-delta="1" ${n >= (p.maxNivel || 5) ? "disabled" : ""} aria-label="Subir nivel" class="w-9 h-9 rounded-full bg-surface-container disabled:opacity-30">+</button>
       </div>
     </div>
     <div class="h-3 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width:${Math.min(100, (ac / meta) * 100)}%"></div></div>
-    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${Math.min(ac, meta)} de ${meta} aciertos ${n < 3 ? `para pasar al nivel ${n + 1}` : "para el diploma final"}</p>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${Math.min(ac, meta)} de ${meta} aciertos ${n < (p.maxNivel || 5) ? `para pasar al nivel ${n + 1}` : "para el diploma final"}</p>
   </div>`;
 }
 
@@ -84,6 +84,8 @@ function render() {
       ${nivelArea("kiosco", "nivelKiosco", "🏪 Kiosco")}
       ${nivelArea("multi", "nivelMulti", "🗼 Tablas")}
       ${nivelArea("pensar", "nivelPensar", "🧠 Acertijos")}
+      ${nivelArea("problemas", "nivelProblemas", "🕵️ Desafíos")}
+      ${nivelArea("comprension", "nivelComprension", "📚 Comprensión")}
     </section>
 
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
@@ -92,6 +94,7 @@ function render() {
         ${barraPct("Lectura", p.porcentajes.lectura)}${barraPct("Sumas", p.porcentajes.suma)}
         ${barraPct("Restas", p.porcentajes.resta)}${barraPct("Contar", p.porcentajes.contar)}
         ${barraPct("Inglés", p.porcentajes.ingles)}${barraPct("Kiosco (plata)", p.porcentajes.kiosco)}${barraPct("Tablas (multiplicar)", p.porcentajes.multi)}${barraPct("Acertijos (pensar)", p.porcentajes.pensar)}
+        ${barraPct("Desafíos (problemas)", p.porcentajes.problemas)}${barraPct("Comprensión", p.porcentajes.comprension)}
       </div>
       <div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm">
         <h2 class="font-headline-sm text-headline-sm mb-space-sm">Últimos 7 días</h2>
@@ -108,7 +111,7 @@ function render() {
       <div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm">
         <h2 class="font-headline-sm text-headline-sm mb-space-sm">Para practicar más</h2>
         ${p.paraPracticar.length ? `<ul class="space-y-2">${p.paraPracticar.map((x) => `
-          <li class="flex justify-between gap-2 p-2 rounded bg-surface-container-low"><span>${{ lectura: "📖", mate: "🔢", ingles: "🏰", kiosco: "🏪", multi: "🗼", pensar: "🧠" }[x.area]} ${esc(x.nombre)}</span>
+          <li class="flex justify-between gap-2 p-2 rounded bg-surface-container-low"><span>${{ lectura: "📖", mate: "🔢", ingles: "🏰", kiosco: "🏪", multi: "🗼", pensar: "🧠", problemas: "🕵️", comprension: "📚" }[x.area]} ${esc(x.nombre)}</span>
           <span class="font-label-sm text-label-sm text-on-surface-variant">${x.fallas} ${x.fallas === 1 ? "vez" : "veces"} sin lograrlo</span></li>`).join("")}</ul>`
           : `<p class="text-on-surface-variant">Nada pendiente por ahora.</p>`}
       </div>
