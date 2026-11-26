@@ -1,0 +1,572 @@
+[
+  {
+    "id": "cp-1",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "El gato Tito",
+    "emoji": "🐱",
+    "texto": "Mi gato se llama Tito. Tito es negro y duerme en la cama.",
+    "preguntas": [
+      {
+        "p": "¿Cómo se llama el gato?",
+        "opciones": [
+          "Tito",
+          "Toto",
+          "Lola"
+        ]
+      },
+      {
+        "p": "¿De qué color es Tito?",
+        "opciones": [
+          "⚫ Negro",
+          "⚪ Blanco",
+          "🟠 Naranja"
+        ]
+      },
+      {
+        "p": "¿Dónde duerme Tito?",
+        "opciones": [
+          "🛏️ En la cama",
+          "🛋️ En el sillón",
+          "🌳 En el árbol"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-2",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "La pelota de Ana",
+    "emoji": "⚽",
+    "texto": "Ana tiene una pelota roja. Juega con su papá en la plaza.",
+    "preguntas": [
+      {
+        "p": "¿Qué tiene Ana?",
+        "opciones": [
+          "⚽ Una pelota",
+          "🪁 Un barrilete",
+          "🧸 Un osito"
+        ]
+      },
+      {
+        "p": "¿De qué color es la pelota?",
+        "opciones": [
+          "🔴 Roja",
+          "🔵 Azul",
+          "🟢 Verde"
+        ]
+      },
+      {
+        "p": "¿Con quién juega Ana?",
+        "opciones": [
+          "👨 Con su papá",
+          "👵 Con su abuela",
+          "🐶 Con su perro"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-3",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "El helado de Leo",
+    "emoji": "🍦",
+    "texto": "Hace mucho calor. Leo come un helado de frutilla.",
+    "preguntas": [
+      {
+        "p": "¿Qué come Leo?",
+        "opciones": [
+          "🍦 Un helado",
+          "🍕 Pizza",
+          "🍎 Una manzana"
+        ]
+      },
+      {
+        "p": "¿De qué gusto es el helado?",
+        "opciones": [
+          "🍓 Frutilla",
+          "🍫 Chocolate",
+          "🍋 Limón"
+        ]
+      },
+      {
+        "p": "¿Qué tiempo hace?",
+        "opciones": [
+          "☀️ Hace calor",
+          "❄️ Hace frío",
+          "🌧️ Llueve"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-4",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "El cumpleaños de Sofi",
+    "emoji": "🎂",
+    "texto": "Hoy es el cumpleaños de Sofi. Cumple seis años. Su mamá hizo una torta de chocolate. Vinieron sus amigos del jardín.",
+    "preguntas": [
+      {
+        "p": "¿Qué festeja Sofi?",
+        "opciones": [
+          "🎂 Su cumpleaños",
+          "🎄 La Navidad",
+          "🏫 El primer día de clases"
+        ]
+      },
+      {
+        "p": "¿Cuántos años cumple Sofi?",
+        "opciones": [
+          "6",
+          "5",
+          "7"
+        ]
+      },
+      {
+        "p": "¿Quién hizo la torta?",
+        "opciones": [
+          "👩 Su mamá",
+          "👨 Su papá",
+          "👵 Su abuela"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-5",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "El perro Bobi",
+    "emoji": "🐶",
+    "texto": "Bobi es un perro grande y marrón. Le gusta correr en el patio. Cuando llueve, Bobi duerme adentro de la casa.",
+    "preguntas": [
+      {
+        "p": "¿Cómo es Bobi?",
+        "opciones": [
+          "Grande y marrón",
+          "Chiquito y blanco",
+          "Grande y negro"
+        ]
+      },
+      {
+        "p": "¿Qué le gusta hacer a Bobi?",
+        "opciones": [
+          "🏃 Correr",
+          "🏊 Nadar",
+          "🎨 Pintar"
+        ]
+      },
+      {
+        "p": "¿Qué hace Bobi cuando llueve?",
+        "opciones": [
+          "😴 Duerme adentro",
+          "⚽ Juega afuera",
+          "🛁 Se baña"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-6",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "La huerta del abuelo",
+    "emoji": "🥕",
+    "texto": "El abuelo tiene una huerta. Planta zanahorias, tomates y lechugas. Todas las tardes las riega con la regadera.",
+    "preguntas": [
+      {
+        "p": "¿Quién tiene la huerta?",
+        "opciones": [
+          "👴 El abuelo",
+          "👧 La nena",
+          "👩‍🏫 La seño"
+        ]
+      },
+      {
+        "p": "¿Qué cosa NO planta el abuelo?",
+        "opciones": [
+          "🍌 Bananas",
+          "🥕 Zanahorias",
+          "🍅 Tomates"
+        ]
+      },
+      {
+        "p": "¿Cuándo riega la huerta?",
+        "opciones": [
+          "🌇 Todas las tardes",
+          "🌙 A la noche",
+          "📅 Una vez por mes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-7",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "Paseo al zoológico",
+    "emoji": "🦒",
+    "texto": "El sábado, Juan fue al zoológico con su tía. Vieron una jirafa muy alta y dos leones que dormían. Al final comieron pochoclos sentados en un banco.",
+    "preguntas": [
+      {
+        "p": "¿Qué día fue Juan al zoológico?",
+        "opciones": [
+          "El sábado",
+          "El lunes",
+          "El miércoles"
+        ]
+      },
+      {
+        "p": "¿Con quién fue Juan?",
+        "opciones": [
+          "Con su tía",
+          "Con su abuelo",
+          "Con la escuela"
+        ]
+      },
+      {
+        "p": "¿Qué hacían los leones?",
+        "opciones": [
+          "😴 Dormían",
+          "🍖 Comían",
+          "🏃 Corrían"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-8",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "Lluvia en el recreo",
+    "emoji": "🌧️",
+    "texto": "En el recreo empezó a llover. Los chicos entraron corriendo al aula. La seño les leyó un cuento de piratas mientras esperaban que saliera el sol.",
+    "preguntas": [
+      {
+        "p": "¿Qué pasó en el recreo?",
+        "opciones": [
+          "🌧️ Empezó a llover",
+          "☀️ Salió el sol",
+          "❄️ Nevó"
+        ]
+      },
+      {
+        "p": "¿Adónde entraron los chicos?",
+        "opciones": [
+          "🏫 Al aula",
+          "🛝 A la plaza",
+          "🏠 A su casa"
+        ]
+      },
+      {
+        "p": "¿De qué era el cuento?",
+        "opciones": [
+          "🏴‍☠️ De piratas",
+          "🐉 De dragones",
+          "👸 De princesas"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-9",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "La casita de Lola",
+    "emoji": "🐢",
+    "texto": "Lola es una tortuga que vive en el jardín de Mateo. Un día, Mateo le armó una casita con una caja. Lola entró despacito y se quedó a dormir.",
+    "preguntas": [
+      {
+        "p": "¿Qué animal es Lola?",
+        "opciones": [
+          "🐢 Una tortuga",
+          "🐰 Un conejo",
+          "🐱 Una gata"
+        ]
+      },
+      {
+        "p": "¿Con qué armó Mateo la casita?",
+        "opciones": [
+          "📦 Con una caja",
+          "🪵 Con maderas",
+          "🧱 Con ladrillos"
+        ]
+      },
+      {
+        "p": "¿Cómo entró Lola a la casita?",
+        "opciones": [
+          "Despacito",
+          "Corriendo",
+          "Saltando"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-10",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "El barrilete perdido",
+    "emoji": "🪁",
+    "texto": "Martina fue a la playa con su barrilete nuevo. Había mucho viento y el barrilete subió muy alto. De repente, el hilo se cortó y el barrilete se fue volando. Martina se puso muy triste. Su hermano le prometió que juntos iban a hacer uno nuevo con papel y cañas.",
+    "preguntas": [
+      {
+        "p": "¿Dónde estaba Martina?",
+        "opciones": [
+          "🏖️ En la playa",
+          "🛝 En la plaza",
+          "🏫 En la escuela"
+        ]
+      },
+      {
+        "p": "¿Por qué se fue volando el barrilete?",
+        "opciones": [
+          "Porque se cortó el hilo",
+          "Porque lo soltó el hermano",
+          "Porque se rompió el papel"
+        ]
+      },
+      {
+        "p": "¿Cómo se sintió Martina?",
+        "opciones": [
+          "😢 Triste",
+          "😄 Contenta",
+          "😡 Enojada"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-11",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "Los ratoncitos",
+    "emoji": "🐭",
+    "texto": "Un ratoncito encontró una galletita enorme en la cocina. Era tan grande que no podía llevarla solo. Entonces llamó a sus tres hermanos. Entre todos la llevaron hasta su cueva y la compartieron.",
+    "preguntas": [
+      {
+        "p": "¿Qué encontró el ratoncito?",
+        "opciones": [
+          "🍪 Una galletita",
+          "🧀 Un queso",
+          "🍎 Una manzana"
+        ]
+      },
+      {
+        "p": "¿Por qué llamó a sus hermanos?",
+        "opciones": [
+          "Porque la galletita era muy grande",
+          "Porque tenía miedo",
+          "Porque estaba aburrido"
+        ]
+      },
+      {
+        "p": "¿Cuántos ratones llevaron la galletita?",
+        "opciones": [
+          "4",
+          "3",
+          "2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-12",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "La semilla de Tomi",
+    "emoji": "🌱",
+    "texto": "Tomi plantó una semilla en una maceta. Todos los días le ponía agua y la dejaba al sol. Pasaron varias semanas y no pasaba nada. Una mañana vio una plantita verde asomándose. ¡Tomi saltó de alegría!",
+    "preguntas": [
+      {
+        "p": "¿Qué plantó Tomi?",
+        "opciones": [
+          "🌱 Una semilla",
+          "🌳 Un árbol",
+          "🌷 Una flor grande"
+        ]
+      },
+      {
+        "p": "¿Qué hacía Tomi todos los días?",
+        "opciones": [
+          "Le ponía agua y la dejaba al sol",
+          "La cambiaba de maceta",
+          "Le cantaba canciones"
+        ]
+      },
+      {
+        "p": "¿Por qué saltó de alegría?",
+        "opciones": [
+          "Porque salió una plantita",
+          "Porque empezó a llover",
+          "Porque le regalaron otra maceta"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-13",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "El dragón que tenía frío",
+    "emoji": "🐉",
+    "texto": "En una montaña nevada vivía un dragón llamado Fuego. Aunque se llamaba así, Fuego no podía echar llamas y siempre tenía frío. Un día, una nena del pueblo le tejió una bufanda larguísima de colores. Fuego se la puso y sintió un calorcito en el cuello. Desde ese día se hicieron amigos y él la llevaba a pasear volando.",
+    "preguntas": [
+      {
+        "p": "¿Por qué Fuego tenía frío?",
+        "opciones": [
+          "Porque no podía echar llamas",
+          "Porque perdió su bufanda",
+          "Porque vivía en la playa"
+        ]
+      },
+      {
+        "p": "¿Qué le regaló la nena?",
+        "opciones": [
+          "🧣 Una bufanda",
+          "🧤 Unos guantes",
+          "🔥 Una fogata"
+        ]
+      },
+      {
+        "p": "¿Qué pasó PRIMERO?",
+        "opciones": [
+          "La nena tejió la bufanda",
+          "Se hicieron amigos",
+          "Fuego la llevó a pasear volando"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-14",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "La carrera del caracol",
+    "emoji": "🐌",
+    "texto": "En el bosque se organizó una carrera. Todos se rieron cuando el caracol dijo que iba a participar. El conejo salió rapidísimo y, como estaba seguro de ganar, se quedó dormido debajo de un árbol. El caracol siguió despacito, sin parar nunca. Cuando el conejo se despertó, el caracol ya estaba cruzando la meta.",
+    "preguntas": [
+      {
+        "p": "¿Quién ganó la carrera?",
+        "opciones": [
+          "🐌 El caracol",
+          "🐰 El conejo",
+          "Nadie"
+        ]
+      },
+      {
+        "p": "¿Por qué perdió el conejo?",
+        "opciones": [
+          "Porque se quedó dormido",
+          "Porque se lastimó una pata",
+          "Porque se perdió en el bosque"
+        ]
+      },
+      {
+        "p": "¿Qué nos enseña el cuento?",
+        "opciones": [
+          "Que hay que seguir sin rendirse",
+          "Que el más rápido siempre gana",
+          "Que dormir es lo más importante"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-15",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "Una sorpresa para mamá",
+    "emoji": "📝",
+    "texto": "Valen se despertó temprano un domingo. Vio que mamá todavía dormía. Entonces preparó el desayuno: tostadas con dulce y un vaso de leche. Al lado de la taza dejó una nota que decía: TE QUIERO MUCHO. Cuando mamá se levantó, le dio un abrazo enorme.",
+    "preguntas": [
+      {
+        "p": "¿Qué día era?",
+        "opciones": [
+          "Domingo",
+          "Lunes",
+          "Sábado"
+        ]
+      },
+      {
+        "p": "¿Qué preparó Valen?",
+        "opciones": [
+          "🍞 Tostadas con dulce y leche",
+          "🥞 Panqueques",
+          "🍕 Pizza"
+        ]
+      },
+      {
+        "p": "¿Cómo pensás que se sintió mamá?",
+        "opciones": [
+          "😊 Feliz",
+          "😢 Triste",
+          "😴 Con sueño"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "co-tocar",
+    "tipo": "consigna",
+    "titulo": "Tocá el que te digo",
+    "emoji": "👆"
+  },
+  {
+    "id": "co-color",
+    "tipo": "consigna",
+    "titulo": "Colores",
+    "emoji": "🎨"
+  },
+  {
+    "id": "co-forma",
+    "tipo": "consigna",
+    "titulo": "Formas y colores",
+    "emoji": "🔷"
+  },
+  {
+    "id": "co-todos",
+    "tipo": "consigna",
+    "titulo": "Tocá todos los que...",
+    "emoji": "✅"
+  },
+  {
+    "id": "co-orden",
+    "tipo": "consigna",
+    "titulo": "Primero, segundo, tercero...",
+    "emoji": "🥇"
+  },
+  {
+    "id": "co-contar",
+    "tipo": "consigna",
+    "titulo": "Contá y tocá el número",
+    "emoji": "🔢"
+  },
+  {
+    "id": "co-pintar",
+    "tipo": "consigna",
+    "titulo": "Pintá como dice",
+    "emoji": "🖍️"
+  },
+  {
+    "id": "co-tachar",
+    "tipo": "consigna",
+    "titulo": "Tachá los que...",
+    "emoji": "❌"
+  },
+  {
+    "id": "co-pasos",
+    "tipo": "consigna",
+    "titulo": "Primero y después",
+    "emoji": "👣"
+  },
+  {
+    "id": "co-ordenar",
+    "tipo": "consigna",
+    "titulo": "De menor a mayor",
+    "emoji": "📶"
+  }
+]

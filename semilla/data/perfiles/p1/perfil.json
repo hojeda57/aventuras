@@ -10,6 +10,8 @@
   "nivelKiosco": 1,
   "nivelMulti": 1,
   "nivelPensar": 1,
+  "nivelProblemas": 1,
+  "nivelComprension": 1,
   "avatar": {
     "cara": "👧",
     "accesorio": null

@@ -1,0 +1,337 @@
+[
+  {
+    "id": "pr-s1",
+    "titulo": "Caramelos de la abuela",
+    "op": "suma",
+    "nivel": 1,
+    "texto": "{n} tiene {a} caramelos. La abuela le regala {b} más. ¿Cuántos caramelos tiene ahora?",
+    "emoji": "🍬",
+    "pista": "La abuela le da MÁS caramelos: se agregan. Es una SUMA."
+  },
+  {
+    "id": "pr-s2",
+    "titulo": "Pajaritos en el árbol",
+    "op": "suma",
+    "nivel": 1,
+    "texto": "En el árbol hay {a} pajaritos. Llegan {b} pajaritos más. ¿Cuántos pajaritos hay ahora?",
+    "emoji": "🐦",
+    "pista": "LLEGAN más pajaritos: se juntan. Es una SUMA."
+  },
+  {
+    "id": "pr-s3",
+    "titulo": "Frutas de mamá",
+    "op": "suma",
+    "nivel": 1,
+    "texto": "Mamá compró {a} manzanas y {b} peras. ¿Cuántas frutas compró en total?",
+    "emoji": "🍎",
+    "pista": "Juntamos las manzanas y las peras. EN TOTAL es una SUMA.",
+    "emojiB": "🍐"
+  },
+  {
+    "id": "pr-s4",
+    "titulo": "La pecera",
+    "op": "suma",
+    "nivel": 1,
+    "texto": "En la pecera hay {a} peces rojos y {b} peces azules. ¿Cuántos peces hay en total?",
+    "emoji": "🐟",
+    "pista": "Juntamos los peces rojos y los azules: es una SUMA."
+  },
+  {
+    "id": "pr-s5",
+    "titulo": "Figuritas de la semana",
+    "op": "suma",
+    "nivel": 1,
+    "texto": "{n} juntó {a} figuritas el lunes y {b} el martes. ¿Cuántas figuritas juntó entre los dos días?",
+    "emoji": "🃏",
+    "pista": "Juntamos las del lunes y las del martes: es una SUMA."
+  },
+  {
+    "id": "pr-s6",
+    "titulo": "Suben al colectivo",
+    "op": "suma",
+    "nivel": 2,
+    "texto": "En el colectivo viajan {a} personas. En la parada suben {b} personas más. ¿Cuántas personas viajan ahora?",
+    "emoji": "🧑",
+    "pista": "SUBEN más personas: se agregan. Es una SUMA."
+  },
+  {
+    "id": "pr-s7",
+    "titulo": "Lápices de la seño",
+    "op": "suma",
+    "nivel": 1,
+    "texto": "En la caja hay {a} lápices. La seño pone {b} lápices más. ¿Cuántos lápices hay ahora?",
+    "emoji": "✏️",
+    "pista": "La seño PONE más lápices: es una SUMA."
+  },
+  {
+    "id": "pr-s8",
+    "titulo": "Autitos prestados",
+    "op": "suma",
+    "nivel": 2,
+    "texto": "Tomás tiene {a} autitos y su primo le presta {b}. ¿Con cuántos autitos juega Tomás?",
+    "emoji": "🚗",
+    "pista": "Le prestan MÁS autitos: se juntan. Es una SUMA."
+  },
+  {
+    "id": "pr-s9",
+    "titulo": "Flores del jardín",
+    "op": "suma",
+    "nivel": 1,
+    "texto": "En el jardín hay {a} flores rojas y {b} flores amarillas. ¿Cuántas flores hay en total?",
+    "emoji": "🌷",
+    "pista": "Juntamos las rojas y las amarillas: es una SUMA.",
+    "emojiB": "🌼"
+  },
+  {
+    "id": "pr-s10",
+    "titulo": "La alcancía",
+    "op": "suma",
+    "nivel": 3,
+    "texto": "{n} tenía {a} pesos en la alcancía. Papá le dio {b} pesos más. ¿Cuántos pesos tiene ahora?",
+    "emoji": "🪙",
+    "pista": "Papá le DIO más plata: se agrega. Es una SUMA."
+  },
+  {
+    "id": "pr-s11",
+    "titulo": "Puntos del juego",
+    "op": "suma",
+    "nivel": 2,
+    "texto": "En el primer juego {n} hizo {a} puntos y en el segundo hizo {b}. ¿Cuántos puntos hizo en total?",
+    "emoji": "⭐",
+    "pista": "Juntamos los puntos de los dos juegos: es una SUMA."
+  },
+  {
+    "id": "pr-r1",
+    "titulo": "Globos que se vuelan",
+    "op": "resta",
+    "nivel": 1,
+    "texto": "{n} tenía {a} globos. Se le volaron {b}. ¿Cuántos globos le quedan?",
+    "emoji": "🎈",
+    "pista": "Se VOLARON globos: ahora hay menos. Quitamos: es una RESTA."
+  },
+  {
+    "id": "pr-r2",
+    "titulo": "Galletitas del plato",
+    "op": "resta",
+    "nivel": 1,
+    "texto": "En el plato había {a} galletitas. {n} se comió {b}. ¿Cuántas galletitas quedan?",
+    "emoji": "🍪",
+    "pista": "Se las COMIÓ: quedan menos. Es una RESTA."
+  },
+  {
+    "id": "pr-r3",
+    "titulo": "Bajan del colectivo",
+    "op": "resta",
+    "nivel": 2,
+    "texto": "En el colectivo viajaban {a} personas. En la parada bajan {b}. ¿Cuántas personas quedan?",
+    "emoji": "🧑",
+    "pista": "BAJAN personas: quedan menos. Es una RESTA."
+  },
+  {
+    "id": "pr-r4",
+    "titulo": "Pajaritos que se van",
+    "op": "resta",
+    "nivel": 1,
+    "texto": "Había {a} pajaritos en el árbol. Se fueron volando {b}. ¿Cuántos pajaritos quedaron?",
+    "emoji": "🐦",
+    "pista": "Se FUERON pajaritos: quedan menos. Es una RESTA."
+  },
+  {
+    "id": "pr-r5",
+    "titulo": "Caramelos regalados",
+    "op": "resta",
+    "nivel": 1,
+    "texto": "{n} tenía {a} caramelos y le regaló {b} a una amiga. ¿Cuántos caramelos le quedan?",
+    "emoji": "🍬",
+    "pista": "Los REGALÓ: ahora tiene menos. Es una RESTA."
+  },
+  {
+    "id": "pr-r6",
+    "titulo": "Huevos rotos",
+    "op": "resta",
+    "nivel": 2,
+    "texto": "En la canasta había {a} huevos. Se rompieron {b}. ¿Cuántos huevos sanos quedan?",
+    "emoji": "🥚",
+    "pista": "Se ROMPIERON huevos: quedan menos sanos. Es una RESTA."
+  },
+  {
+    "id": "pr-r7",
+    "titulo": "Hojas repartidas",
+    "op": "resta",
+    "nivel": 2,
+    "texto": "La seño tenía {a} hojas y repartió {b}. ¿Cuántas hojas le quedan?",
+    "emoji": "📄",
+    "pista": "REPARTIÓ hojas: le quedan menos. Es una RESTA."
+  },
+  {
+    "id": "pr-r8",
+    "titulo": "Autos que salen",
+    "op": "resta",
+    "nivel": 1,
+    "texto": "En el estacionamiento había {a} autos. Salieron {b}. ¿Cuántos autos quedan?",
+    "emoji": "🚗",
+    "pista": "SALIERON autos: quedan menos. Es una RESTA."
+  },
+  {
+    "id": "pr-r9",
+    "titulo": "El vuelto",
+    "op": "resta",
+    "nivel": 3,
+    "texto": "{n} tenía {a} pesos y gastó {b} pesos en el kiosco. ¿Cuántos pesos le quedan?",
+    "emoji": "🪙",
+    "pista": "GASTÓ plata: le queda menos. Es una RESTA."
+  },
+  {
+    "id": "pr-c1",
+    "titulo": "¿Quién tiene más?",
+    "op": "resta",
+    "nivel": 2,
+    "texto": "{n} tiene {a} figuritas y Tomás tiene {b}. ¿Cuántas figuritas MÁS tiene {n}?",
+    "emoji": "🃏",
+    "pista": "Para saber cuántas MÁS tiene, a la cantidad grande le sacamos la chica: es una RESTA.",
+    "tipo": "comparar"
+  },
+  {
+    "id": "pr-c2",
+    "titulo": "Páginas que faltan",
+    "op": "resta",
+    "nivel": 2,
+    "texto": "El libro tiene {a} páginas. {n} ya leyó {b}. ¿Cuántas páginas le FALTAN leer?",
+    "emoji": "📖",
+    "pista": "Lo que FALTA se calcula quitando lo que ya leyó: es una RESTA.",
+    "tipo": "falta"
+  },
+  {
+    "id": "pr-c3",
+    "titulo": "Sillas para la fiesta",
+    "op": "resta",
+    "nivel": 2,
+    "texto": "Para la fiesta se necesitan {a} sillas. Hay {b}. ¿Cuántas sillas FALTAN?",
+    "emoji": "🪑",
+    "pista": "Lo que FALTA: a las que se necesitan les sacamos las que hay. Es una RESTA.",
+    "tipo": "falta"
+  },
+  {
+    "id": "pr-c4",
+    "titulo": "Torres de bloques",
+    "op": "resta",
+    "nivel": 3,
+    "texto": "Una torre tiene {a} bloques y otra tiene {b}. ¿Cuántos bloques MÁS tiene la torre más alta?",
+    "emoji": "🧱",
+    "pista": "Para comparar, a la más alta le sacamos la más baja: es una RESTA.",
+    "tipo": "comparar"
+  },
+  {
+    "id": "pr-c5",
+    "titulo": "Edades",
+    "op": "resta",
+    "nivel": 4,
+    "texto": "La abuela tiene {a} años y mamá tiene {b}. ¿Cuántos años MÁS tiene la abuela?",
+    "emoji": "👵",
+    "pista": "Cuántos años MÁS: restamos la edad menor a la mayor. Es una RESTA.",
+    "tipo": "comparar"
+  },
+  {
+    "id": "pr-m1",
+    "titulo": "Bolsas de caramelos",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "Hay {a} bolsas. En cada bolsa hay {b} caramelos. ¿Cuántos caramelos hay en total?",
+    "emoji": "🍬",
+    "pista": "Son grupos IGUALES: {a} bolsas de {b} caramelos. Es una MULTIPLICACIÓN."
+  },
+  {
+    "id": "pr-m2",
+    "titulo": "Platos con galletitas",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "En la mesa hay {a} platos. En cada plato hay {b} galletitas. ¿Cuántas galletitas hay?",
+    "emoji": "🍪",
+    "pista": "Cada plato tiene LA MISMA cantidad: {a} veces {b}. Es una MULTIPLICACIÓN."
+  },
+  {
+    "id": "pr-m3",
+    "titulo": "Cajas de crayones",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "{n} tiene {a} cajas con {b} crayones cada una. ¿Cuántos crayones tiene?",
+    "emoji": "🖍️",
+    "pista": "{a} cajas con {b} crayones CADA UNA: grupos iguales. Es una MULTIPLICACIÓN."
+  },
+  {
+    "id": "pr-m4",
+    "titulo": "Patas de perritos",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "En la plaza hay {a} perritos. Cada perrito tiene 4 patas. ¿Cuántas patas hay en total?",
+    "emoji": "🐾",
+    "pista": "CADA perrito tiene 4 patas: {a} veces 4. Es una MULTIPLICACIÓN.",
+    "fijoB": 4
+  },
+  {
+    "id": "pr-m5",
+    "titulo": "Ruedas de autos",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "Hay {a} autos. Cada auto tiene 4 ruedas. ¿Cuántas ruedas hay en total?",
+    "emoji": "🛞",
+    "pista": "CADA auto tiene 4 ruedas: {a} veces 4. Es una MULTIPLICACIÓN.",
+    "fijoB": 4
+  },
+  {
+    "id": "pr-m6",
+    "titulo": "Mesas de la clase",
+    "op": "mult",
+    "nivel": 4,
+    "texto": "En el aula hay {a} mesas y en cada mesa se sientan {b} chicos. ¿Cuántos chicos hay?",
+    "emoji": "🧒",
+    "pista": "En CADA mesa hay {b} chicos: grupos iguales. Es una MULTIPLICACIÓN."
+  },
+  {
+    "id": "pr-m7",
+    "titulo": "Dedos de las manos",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "Cada mano tiene 5 dedos. ¿Cuántos dedos hay en {a} manos?",
+    "emoji": "🖐️",
+    "pista": "CADA mano tiene 5 dedos: {a} veces 5. Es una MULTIPLICACIÓN.",
+    "fijoB": 5
+  },
+  {
+    "id": "pr-m8",
+    "titulo": "Paquetes de figuritas",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "Mamá compró {a} paquetes de {b} figuritas cada uno. ¿Cuántas figuritas compró?",
+    "emoji": "🃏",
+    "pista": "{a} paquetes de {b} figuritas: grupos iguales. Es una MULTIPLICACIÓN."
+  },
+  {
+    "id": "pr-m9",
+    "titulo": "Filas de flores",
+    "op": "mult",
+    "nivel": 4,
+    "texto": "En el jardín hay {a} filas con {b} flores en cada fila. ¿Cuántas flores hay?",
+    "emoji": "🌷",
+    "pista": "{a} filas IGUALES de {b} flores: es una MULTIPLICACIÓN."
+  },
+  {
+    "id": "pr-m10",
+    "titulo": "Ruedas de bicicletas",
+    "op": "mult",
+    "nivel": 3,
+    "texto": "En la puerta hay {a} bicicletas. Cada bicicleta tiene 2 ruedas. ¿Cuántas ruedas hay?",
+    "emoji": "🚲",
+    "pista": "CADA bici tiene 2 ruedas: {a} veces 2. Es una MULTIPLICACIÓN.",
+    "fijoB": 2
+  },
+  {
+    "id": "pr-m11",
+    "titulo": "Huevos en las cajas",
+    "op": "mult",
+    "nivel": 4,
+    "texto": "En la heladera hay {a} cajas con {b} huevos cada una. ¿Cuántos huevos hay?",
+    "emoji": "🥚",
+    "pista": "{a} cajas con {b} huevos CADA UNA: es una MULTIPLICACIÓN."
+  }
+]

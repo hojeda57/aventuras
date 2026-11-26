@@ -651,11 +651,19 @@
     "color": "#9e9e9e"
   },
   {
+    "id": "col-light-blue",
+    "categoria": "colores",
+    "en": "light-blue",
+    "es": "celeste",
+    "emoji": null,
+    "color": "#81d4fa"
+  },
+  {
     "id": "rop-t-shirt",
     "categoria": "ropa",
     "en": "T-shirt",
     "es": "remera",
-    "emoji": "👕",
+    "emoji": null,
     "color": null,
     "dibujo": "tshirt",
     "plural": "T-shirts"
@@ -665,7 +673,7 @@
     "categoria": "ropa",
     "en": "shirt",
     "es": "camisa",
-    "emoji": "👔",
+    "emoji": null,
     "color": null,
     "dibujo": "shirt",
     "plural": "shirts"
@@ -675,17 +683,16 @@
     "categoria": "ropa",
     "en": "pants",
     "es": "pantalón",
-    "emoji": "👖",
+    "emoji": null,
     "color": null,
-    "dibujo": "pants",
-    "imagen": null
+    "dibujo": "pants"
   },
   {
     "id": "rop-shorts",
     "categoria": "ropa",
     "en": "shorts",
     "es": "short",
-    "emoji": "🩳",
+    "emoji": null,
     "color": null,
     "dibujo": "shorts"
   },
@@ -696,7 +703,6 @@
     "es": "pollera",
     "emoji": null,
     "color": null,
-    "imagen": "../assets/img/ingles/skirt.png",
     "dibujo": "skirt",
     "plural": "skirts"
   },
@@ -705,7 +711,7 @@
     "categoria": "ropa",
     "en": "dress",
     "es": "vestido",
-    "emoji": "👗",
+    "emoji": null,
     "color": null,
     "dibujo": "dress",
     "plural": "dresses"
@@ -717,93 +723,8 @@
     "es": "buzo",
     "emoji": null,
     "color": null,
-    "imagen": "../assets/img/ingles/jumper.png",
     "dibujo": "sweater",
     "plural": "jumpers"
-  },
-  {
-    "id": "rop-coat",
-    "categoria": "ropa",
-    "en": "coat",
-    "es": "abrigo",
-    "emoji": "🧥",
-    "color": null,
-    "dibujo": "coat",
-    "plural": "coats"
-  },
-  {
-    "id": "rop-socks",
-    "categoria": "ropa",
-    "en": "socks",
-    "es": "medias",
-    "emoji": "🧦",
-    "color": null,
-    "dibujo": "socks"
-  },
-  {
-    "id": "rop-shoes",
-    "categoria": "ropa",
-    "en": "shoes",
-    "es": "zapatos",
-    "emoji": "👞",
-    "color": null,
-    "dibujo": "shoes"
-  },
-  {
-    "id": "rop-boots",
-    "categoria": "ropa",
-    "en": "boots",
-    "es": "botas",
-    "emoji": "🥾",
-    "color": null,
-    "dibujo": "boots"
-  },
-  {
-    "id": "rop-hat",
-    "categoria": "ropa",
-    "en": "hat",
-    "es": "sombrero",
-    "emoji": "👒",
-    "color": null,
-    "dibujo": "hat",
-    "plural": "hats"
-  },
-  {
-    "id": "rop-cap",
-    "categoria": "ropa",
-    "en": "cap",
-    "es": "gorra",
-    "emoji": "🧢",
-    "color": null,
-    "dibujo": "cap",
-    "plural": "caps"
-  },
-  {
-    "id": "rop-scarf",
-    "categoria": "ropa",
-    "en": "scarf",
-    "es": "bufanda",
-    "emoji": "🧣",
-    "color": null,
-    "dibujo": "scarf",
-    "plural": "scarves"
-  },
-  {
-    "id": "rop-gloves",
-    "categoria": "ropa",
-    "en": "gloves",
-    "es": "guantes",
-    "emoji": "🧤",
-    "color": null,
-    "dibujo": "gloves"
-  },
-  {
-    "id": "col-light-blue",
-    "categoria": "colores",
-    "en": "light-blue",
-    "es": "celeste",
-    "emoji": null,
-    "color": "#81d4fa"
   },
   {
     "id": "rop-sweater",
@@ -826,6 +747,16 @@
     "plural": "jackets"
   },
   {
+    "id": "rop-coat",
+    "categoria": "ropa",
+    "en": "coat",
+    "es": "abrigo",
+    "emoji": null,
+    "color": null,
+    "dibujo": "coat",
+    "plural": "coats"
+  },
+  {
     "id": "rop-suit",
     "categoria": "ropa",
     "en": "suit",
@@ -834,6 +765,33 @@
     "color": null,
     "dibujo": "suit",
     "plural": "suits"
+  },
+  {
+    "id": "rop-socks",
+    "categoria": "ropa",
+    "en": "socks",
+    "es": "medias",
+    "emoji": null,
+    "color": null,
+    "dibujo": "socks"
+  },
+  {
+    "id": "rop-shoes",
+    "categoria": "ropa",
+    "en": "shoes",
+    "es": "zapatos",
+    "emoji": null,
+    "color": null,
+    "dibujo": "shoes"
+  },
+  {
+    "id": "rop-boots",
+    "categoria": "ropa",
+    "en": "boots",
+    "es": "botas",
+    "emoji": null,
+    "color": null,
+    "dibujo": "boots"
   },
   {
     "id": "rop-sandals",
@@ -852,6 +810,45 @@
     "emoji": null,
     "color": null,
     "dibujo": "flipflops"
+  },
+  {
+    "id": "rop-hat",
+    "categoria": "ropa",
+    "en": "hat",
+    "es": "sombrero",
+    "emoji": null,
+    "color": null,
+    "dibujo": "hat",
+    "plural": "hats"
+  },
+  {
+    "id": "rop-cap",
+    "categoria": "ropa",
+    "en": "cap",
+    "es": "gorra",
+    "emoji": null,
+    "color": null,
+    "dibujo": "cap",
+    "plural": "caps"
+  },
+  {
+    "id": "rop-scarf",
+    "categoria": "ropa",
+    "en": "scarf",
+    "es": "bufanda",
+    "emoji": null,
+    "color": null,
+    "dibujo": "scarf",
+    "plural": "scarves"
+  },
+  {
+    "id": "rop-gloves",
+    "categoria": "ropa",
+    "en": "gloves",
+    "es": "guantes",
+    "emoji": null,
+    "color": null,
+    "dibujo": "gloves"
   },
   {
     "id": "rop-glasses",
