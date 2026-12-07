@@ -568,5 +568,855 @@
     "tipo": "consigna",
     "titulo": "De menor a mayor",
     "emoji": "📶"
+  },
+  {
+    "id": "cp-16",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "El pez Nemo",
+    "emoji": "🐟",
+    "texto": "Nemo es un pez naranja. Vive en una pecera redonda.",
+    "preguntas": [
+      {
+        "p": "¿Qué animal es Nemo?",
+        "opciones": [
+          "🐟 Un pez",
+          "🐱 Un gato",
+          "🐦 Un pájaro"
+        ]
+      },
+      {
+        "p": "¿De qué color es Nemo?",
+        "opciones": [
+          "🟠 Naranja",
+          "🔵 Azul",
+          "🟢 Verde"
+        ]
+      },
+      {
+        "p": "¿Dónde vive Nemo?",
+        "opciones": [
+          "🫙 En una pecera",
+          "🌳 En un árbol",
+          "🏠 En una cucha"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-17",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "La lluvia",
+    "emoji": "🌧️",
+    "texto": "Hoy llueve mucho. Mía usa botas y paraguas.",
+    "preguntas": [
+      {
+        "p": "¿Qué tiempo hace hoy?",
+        "opciones": [
+          "🌧️ Llueve",
+          "☀️ Hay sol",
+          "❄️ Nieva"
+        ]
+      },
+      {
+        "p": "¿Qué usa Mía en los pies?",
+        "opciones": [
+          "🥾 Botas",
+          "🩴 Ojotas",
+          "🧦 Solo medias"
+        ]
+      },
+      {
+        "p": "¿Qué más usa Mía?",
+        "opciones": [
+          "☂️ Un paraguas",
+          "🕶️ Anteojos de sol",
+          "🎈 Un globo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-18",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "El auto de papá",
+    "emoji": "🚗",
+    "texto": "Papá tiene un auto azul. Lo lava los domingos.",
+    "preguntas": [
+      {
+        "p": "¿Quién tiene el auto?",
+        "opciones": [
+          "👨 Papá",
+          "👩 Mamá",
+          "👵 La abuela"
+        ]
+      },
+      {
+        "p": "¿De qué color es el auto?",
+        "opciones": [
+          "🔵 Azul",
+          "🔴 Rojo",
+          "⚪ Blanco"
+        ]
+      },
+      {
+        "p": "¿Cuándo lava el auto?",
+        "opciones": [
+          "Los domingos",
+          "Los lunes",
+          "Todas las noches"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-19",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "La mariposa",
+    "emoji": "🦋",
+    "texto": "Una mariposa amarilla vuela en el jardín. Se posa en una flor.",
+    "preguntas": [
+      {
+        "p": "¿Qué vuela en el jardín?",
+        "opciones": [
+          "🦋 Una mariposa",
+          "🐝 Una abeja",
+          "🐦 Un pajarito"
+        ]
+      },
+      {
+        "p": "¿De qué color es?",
+        "opciones": [
+          "🟡 Amarilla",
+          "🟣 Violeta",
+          "⚫ Negra"
+        ]
+      },
+      {
+        "p": "¿Dónde se posa?",
+        "opciones": [
+          "🌸 En una flor",
+          "🍃 En una hoja",
+          "🪨 En una piedra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-20",
+    "tipo": "texto",
+    "nivel": 1,
+    "titulo": "El desayuno de Tomi",
+    "emoji": "🥛",
+    "texto": "Tomi toma leche con galletitas. Después se lava los dientes.",
+    "preguntas": [
+      {
+        "p": "¿Qué toma Tomi?",
+        "opciones": [
+          "🥛 Leche",
+          "🧃 Jugo",
+          "☕ Café"
+        ]
+      },
+      {
+        "p": "¿Qué come con la leche?",
+        "opciones": [
+          "🍪 Galletitas",
+          "🍕 Pizza",
+          "🍌 Banana"
+        ]
+      },
+      {
+        "p": "¿Qué hace después?",
+        "opciones": [
+          "🪥 Se lava los dientes",
+          "😴 Se va a dormir",
+          "⚽ Juega a la pelota"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-21",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "El paseo en bici",
+    "emoji": "🚲",
+    "texto": "Lucía tiene una bici roja. Los sábados va a la plaza con su abuelo. Ella pedalea y el abuelo camina a su lado.",
+    "preguntas": [
+      {
+        "p": "¿De qué color es la bici de Lucía?",
+        "opciones": [
+          "🔴 Roja",
+          "🔵 Azul",
+          "🟡 Amarilla"
+        ]
+      },
+      {
+        "p": "¿Con quién va a la plaza?",
+        "opciones": [
+          "👴 Con su abuelo",
+          "👩 Con su mamá",
+          "👧 Con su prima"
+        ]
+      },
+      {
+        "p": "¿Qué hace el abuelo?",
+        "opciones": [
+          "🚶 Camina a su lado",
+          "🚲 Anda en bici",
+          "🪑 Se sienta a leer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-22",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "El gato y el ovillo",
+    "emoji": "🧶",
+    "texto": "Mishi es un gato gris. Encontró un ovillo de lana en el canasto de la abuela. Jugó toda la tarde y desarmó todo el ovillo.",
+    "preguntas": [
+      {
+        "p": "¿De qué color es Mishi?",
+        "opciones": [
+          "Gris",
+          "Blanco",
+          "Negro"
+        ]
+      },
+      {
+        "p": "¿Qué encontró Mishi?",
+        "opciones": [
+          "🧶 Un ovillo de lana",
+          "🧸 Un osito",
+          "🐭 Un ratón"
+        ]
+      },
+      {
+        "p": "¿Qué pasó con el ovillo?",
+        "opciones": [
+          "Lo desarmó todo",
+          "Lo guardó en el canasto",
+          "Se lo regaló a la abuela"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-23",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "La tarta de manzana",
+    "emoji": "🥧",
+    "texto": "Mamá y Ana hicieron una tarta de manzana. Ana peló las manzanas y mamá prendió el horno. La tarta quedó dorada y rica.",
+    "preguntas": [
+      {
+        "p": "¿Qué hicieron mamá y Ana?",
+        "opciones": [
+          "🥧 Una tarta",
+          "🍕 Una pizza",
+          "🍰 Una torta de chocolate"
+        ]
+      },
+      {
+        "p": "¿Qué hizo Ana?",
+        "opciones": [
+          "Peló las manzanas",
+          "Prendió el horno",
+          "Lavó los platos"
+        ]
+      },
+      {
+        "p": "¿Cómo quedó la tarta?",
+        "opciones": [
+          "Dorada y rica",
+          "Quemada",
+          "Cruda"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-24",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "El nido",
+    "emoji": "🪺",
+    "texto": "En el árbol del patio hay un nido. Adentro hay tres huevitos celestes. La mamá pájaro los cuida todo el día.",
+    "preguntas": [
+      {
+        "p": "¿Dónde está el nido?",
+        "opciones": [
+          "🌳 En el árbol del patio",
+          "🏠 En el techo",
+          "🌷 En una maceta"
+        ]
+      },
+      {
+        "p": "¿Cuántos huevitos hay?",
+        "opciones": [
+          "3",
+          "2",
+          "5"
+        ]
+      },
+      {
+        "p": "¿Quién cuida los huevitos?",
+        "opciones": [
+          "🐦 La mamá pájaro",
+          "🐱 El gato",
+          "👦 El nene"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-25",
+    "tipo": "texto",
+    "nivel": 2,
+    "titulo": "Día de playa",
+    "emoji": "🏖️",
+    "texto": "Fuimos a la playa con toda la familia. Hice un castillo de arena con mi hermano. Las olas se llevaron la torre más alta.",
+    "preguntas": [
+      {
+        "p": "¿Adónde fueron?",
+        "opciones": [
+          "🏖️ A la playa",
+          "🏔️ A la montaña",
+          "🏙️ Al centro"
+        ]
+      },
+      {
+        "p": "¿Qué hizo con su hermano?",
+        "opciones": [
+          "🏰 Un castillo de arena",
+          "🪁 Un barrilete",
+          "⚽ Un partido de fútbol"
+        ]
+      },
+      {
+        "p": "¿Qué se llevaron las olas?",
+        "opciones": [
+          "La torre más alta",
+          "Las ojotas",
+          "La pelota"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-26",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "La huerta de la escuela",
+    "emoji": "🥬",
+    "texto": "Los chicos de primer grado tienen una huerta en la escuela. El lunes plantaron lechugas y zanahorias. El miércoles las regaron con regaderas verdes. En un mes van a poder cosechar.",
+    "preguntas": [
+      {
+        "p": "¿Qué grado tiene la huerta?",
+        "opciones": [
+          "Primer grado",
+          "Tercer grado",
+          "El jardín"
+        ]
+      },
+      {
+        "p": "¿Qué día plantaron?",
+        "opciones": [
+          "El lunes",
+          "El miércoles",
+          "El viernes"
+        ]
+      },
+      {
+        "p": "¿Cuándo van a poder cosechar?",
+        "opciones": [
+          "En un mes",
+          "Mañana",
+          "En un año"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-27",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "El cumpleaños de la abuela",
+    "emoji": "🎉",
+    "texto": "El viernes fue el cumpleaños de la abuela Rosa. Cumplió setenta años. Toda la familia le cantó el feliz cumpleaños y le regaló una planta con flores rojas.",
+    "preguntas": [
+      {
+        "p": "¿De quién era el cumpleaños?",
+        "opciones": [
+          "👵 De la abuela Rosa",
+          "👦 Del primo",
+          "👩 De mamá"
+        ]
+      },
+      {
+        "p": "¿Cuántos años cumplió?",
+        "opciones": [
+          "70",
+          "7",
+          "17"
+        ]
+      },
+      {
+        "p": "¿Qué le regalaron?",
+        "opciones": [
+          "🌺 Una planta con flores",
+          "📕 Un libro",
+          "🧣 Una bufanda"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-28",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "El perro perdido",
+    "emoji": "🐕",
+    "texto": "Una tarde, Toby se escapó por la puerta del jardín. Pedro lo buscó por toda la cuadra. Al final lo encontró en la plaza, jugando con otros perros. Desde ese día, Pedro cierra bien la puerta.",
+    "preguntas": [
+      {
+        "p": "¿Cómo se escapó Toby?",
+        "opciones": [
+          "Por la puerta del jardín",
+          "Por la ventana",
+          "Saltando la pared"
+        ]
+      },
+      {
+        "p": "¿Dónde lo encontró Pedro?",
+        "opciones": [
+          "🛝 En la plaza",
+          "🏫 En la escuela",
+          "🏪 En el kiosco"
+        ]
+      },
+      {
+        "p": "¿Qué hace Pedro desde ese día?",
+        "opciones": [
+          "Cierra bien la puerta",
+          "Le compra un juguete",
+          "Lo deja salir solo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-29",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "La función de títeres",
+    "emoji": "🎭",
+    "texto": "El jueves vino una función de títeres a la escuela. Había un lobo, una oveja y un granjero. Los chicos se rieron mucho cuando el lobo se tropezó. Al final todos aplaudieron.",
+    "preguntas": [
+      {
+        "p": "¿Qué día vinieron los títeres?",
+        "opciones": [
+          "El jueves",
+          "El martes",
+          "El sábado"
+        ]
+      },
+      {
+        "p": "¿Qué personaje NO estaba?",
+        "opciones": [
+          "🐉 Un dragón",
+          "🐺 Un lobo",
+          "🐑 Una oveja"
+        ]
+      },
+      {
+        "p": "¿Por qué se rieron los chicos?",
+        "opciones": [
+          "Porque el lobo se tropezó",
+          "Porque la oveja cantó",
+          "Porque se cortó la luz"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-30",
+    "tipo": "texto",
+    "nivel": 3,
+    "titulo": "El invierno",
+    "emoji": "❄️",
+    "texto": "En invierno hace mucho frío. Sofía se pone un gorro de lana, una bufanda y guantes para ir a la escuela. A la tarde toma chocolate caliente mirando por la ventana.",
+    "preguntas": [
+      {
+        "p": "¿Qué estación del año es?",
+        "opciones": [
+          "❄️ Invierno",
+          "☀️ Verano",
+          "🍂 Otoño"
+        ]
+      },
+      {
+        "p": "¿Qué se pone Sofía para ir a la escuela?",
+        "opciones": [
+          "Gorro, bufanda y guantes",
+          "Malla y ojotas",
+          "Una remera y un short"
+        ]
+      },
+      {
+        "p": "¿Qué toma a la tarde?",
+        "opciones": [
+          "☕ Chocolate caliente",
+          "🧃 Jugo frío",
+          "🥤 Gaseosa"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-31",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "El primer día de clases",
+    "emoji": "🎒",
+    "texto": "Era el primer día de clases y Joaquín estaba nervioso. No conocía a nadie en su nuevo grado. En el recreo, una nena se le acercó y le preguntó si quería jugar a la mancha. Joaquín sonrió y corrió con ella todo el recreo.",
+    "preguntas": [
+      {
+        "p": "¿Cómo se sentía Joaquín al principio?",
+        "opciones": [
+          "😟 Nervioso",
+          "😄 Muy contento",
+          "😴 Con sueño"
+        ]
+      },
+      {
+        "p": "¿Por qué estaba así?",
+        "opciones": [
+          "Porque no conocía a nadie",
+          "Porque había perdido la mochila",
+          "Porque llovía"
+        ]
+      },
+      {
+        "p": "¿Cómo terminó el recreo?",
+        "opciones": [
+          "Jugando a la mancha con una amiga",
+          "Solo en el aula",
+          "Llorando en la dirección"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-32",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "La planta sin agua",
+    "emoji": "🪴",
+    "texto": "Mateo tenía una planta en su habitación. Se fue una semana de vacaciones y se olvidó de regarla. Cuando volvió, las hojas estaban caídas y amarillas. Le puso agua todos los días y, de a poco, la planta volvió a estar verde.",
+    "preguntas": [
+      {
+        "p": "¿Por qué la planta tenía las hojas caídas?",
+        "opciones": [
+          "Porque nadie la regó",
+          "Porque le dio mucho sol",
+          "Porque el gato la mordió"
+        ]
+      },
+      {
+        "p": "¿Qué hizo Mateo para ayudarla?",
+        "opciones": [
+          "Le puso agua todos los días",
+          "La tiró a la basura",
+          "Le compró otra maceta"
+        ]
+      },
+      {
+        "p": "¿Qué aprendió Mateo?",
+        "opciones": [
+          "Que las plantas necesitan agua",
+          "Que las plantas no se cuidan",
+          "Que es mejor no irse de vacaciones"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-33",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "El ruido en la noche",
+    "emoji": "🌙",
+    "texto": "Una noche, Valentina escuchó un ruido raro en la cocina. Tenía un poco de miedo, pero fue a ver con su linterna. Era su perra Luna, que estaba buscando galletitas en la bolsa. Valentina se rió y le dio una.",
+    "preguntas": [
+      {
+        "p": "¿Dónde se escuchaba el ruido?",
+        "opciones": [
+          "En la cocina",
+          "En el baño",
+          "En el jardín"
+        ]
+      },
+      {
+        "p": "¿Qué llevó Valentina para ir a ver?",
+        "opciones": [
+          "🔦 Una linterna",
+          "🕯️ Una vela",
+          "📱 Un celular"
+        ]
+      },
+      {
+        "p": "¿Quién hacía el ruido?",
+        "opciones": [
+          "🐕 Su perra Luna",
+          "👻 Un fantasma",
+          "🐭 Un ratón"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-34",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "La lluvia de la excursión",
+    "emoji": "🚌",
+    "texto": "El grado de Martín iba a ir de excursión a la granja. Todos estaban felices. Pero esa mañana llovió muchísimo y la excursión se suspendió. La seño les prometió ir la semana siguiente, y para alegrarlos miraron una película sobre animales.",
+    "preguntas": [
+      {
+        "p": "¿Adónde iban a ir?",
+        "opciones": [
+          "🐄 A una granja",
+          "🎢 A un parque de diversiones",
+          "🏖️ A la playa"
+        ]
+      },
+      {
+        "p": "¿Por qué no fueron?",
+        "opciones": [
+          "Porque llovió muchísimo",
+          "Porque el colectivo se rompió",
+          "Porque la seño estaba enferma"
+        ]
+      },
+      {
+        "p": "¿Cómo se sintieron los chicos al saber que no iban?",
+        "opciones": [
+          "😞 Tristes",
+          "😄 Contentos",
+          "😡 Furiosos con la seño"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-35",
+    "tipo": "texto",
+    "nivel": 4,
+    "titulo": "El abuelo y las fotos",
+    "emoji": "📷",
+    "texto": "El abuelo Pedro sacó una caja llena de fotos viejas. En una se lo veía de chico con un perro enorme. Le contó a Emma que ese perro se llamaba Trueno y que lo acompañaba a la escuela todos los días. Emma quiso escuchar más historias.",
+    "preguntas": [
+      {
+        "p": "¿Qué había en la caja?",
+        "opciones": [
+          "📷 Fotos viejas",
+          "🧸 Juguetes",
+          "🍬 Caramelos"
+        ]
+      },
+      {
+        "p": "¿Qué hacía Trueno todos los días?",
+        "opciones": [
+          "Acompañaba al abuelo a la escuela",
+          "Dormía en el techo",
+          "Cuidaba las gallinas"
+        ]
+      },
+      {
+        "p": "¿Qué sintió Emma al final?",
+        "opciones": [
+          "Ganas de escuchar más historias",
+          "Ganas de irse a dormir",
+          "Miedo del perro"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-36",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "El faro y la tormenta",
+    "emoji": "🗼",
+    "texto": "En lo alto de una roca vivía Don Ramón, el cuidador del faro. Cada noche subía ciento veinte escalones para encender la luz. Una noche hubo una tormenta terrible y se cortó la electricidad. Don Ramón encendió una lámpara de aceite y la movió de un lado a otro toda la noche. A la mañana, un barco de pescadores llegó sano y salvo al puerto y los marineros fueron a darle las gracias.",
+    "preguntas": [
+      {
+        "p": "¿Por qué Don Ramón usó una lámpara de aceite?",
+        "opciones": [
+          "Porque se cortó la electricidad",
+          "Porque le gustaba más",
+          "Porque se rompió la escalera"
+        ]
+      },
+      {
+        "p": "¿Por qué los marineros le dieron las gracias?",
+        "opciones": [
+          "Porque la luz los ayudó a llegar al puerto",
+          "Porque les regaló pescado",
+          "Porque les prestó un barco"
+        ]
+      },
+      {
+        "p": "¿Qué pasó PRIMERO?",
+        "opciones": [
+          "Hubo una tormenta",
+          "El barco llegó al puerto",
+          "Los marineros dieron las gracias"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-37",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "La competencia de dibujo",
+    "emoji": "🎨",
+    "texto": "En la escuela organizaron una competencia de dibujo sobre el mar. Camila dibujó una ballena azul enorme, pero sin querer le cayó una mancha de témpera en el medio. Estaba por romper la hoja cuando su amigo le dijo: ¡Convertí la mancha en una isla! Camila le agregó palmeras y un sol. Su dibujo ganó el premio a la idea más original.",
+    "preguntas": [
+      {
+        "p": "¿Qué problema tuvo Camila?",
+        "opciones": [
+          "Se le cayó una mancha de témpera",
+          "Se le rompió el lápiz",
+          "Se olvidó la hoja"
+        ]
+      },
+      {
+        "p": "¿Qué le aconsejó su amigo?",
+        "opciones": [
+          "Convertir la mancha en una isla",
+          "Tirar el dibujo",
+          "Empezar otro dibujo"
+        ]
+      },
+      {
+        "p": "¿Qué nos enseña el cuento?",
+        "opciones": [
+          "Que un error puede convertirse en una buena idea",
+          "Que es mejor no dibujar",
+          "Que las competencias son aburridas"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-38",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "El zorro y las uvas",
+    "emoji": "🦊",
+    "texto": "Un zorro muy hambriento caminaba por el campo. De pronto vio unas uvas moradas colgando de una parra muy alta. Saltó una vez, saltó dos veces, saltó muchas veces, pero no pudo alcanzarlas. Cansado, se alejó diciendo: Total, seguro que estaban verdes y agrias.",
+    "preguntas": [
+      {
+        "p": "¿Por qué el zorro quería las uvas?",
+        "opciones": [
+          "Porque tenía mucha hambre",
+          "Porque quería regalarlas",
+          "Porque le gustaba su color"
+        ]
+      },
+      {
+        "p": "¿Por qué no pudo comerlas?",
+        "opciones": [
+          "Porque estaban muy altas",
+          "Porque eran de otro zorro",
+          "Porque llovía"
+        ]
+      },
+      {
+        "p": "¿Por qué dijo que estaban verdes?",
+        "opciones": [
+          "Para no sentirse mal por no alcanzarlas",
+          "Porque las probó",
+          "Porque se lo dijo un pájaro"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-39",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "La biblioteca del barrio",
+    "emoji": "📚",
+    "texto": "Cerca de la casa de Benjamín abrieron una biblioteca. Al principio él no quería ir porque pensaba que era aburrida. Un sábado lo llevó su tía y descubrió que había libros de dinosaurios, de piratas y del espacio. Ahora va todas las semanas, se lleva dos libros a casa y los devuelve el sábado siguiente.",
+    "preguntas": [
+      {
+        "p": "¿Qué pensaba Benjamín al principio?",
+        "opciones": [
+          "Que la biblioteca era aburrida",
+          "Que la biblioteca era divertida",
+          "Que estaba cerrada"
+        ]
+      },
+      {
+        "p": "¿Qué le hizo cambiar de idea?",
+        "opciones": [
+          "Descubrir libros que le gustaban",
+          "Que le regalaran un juguete",
+          "Que fueran sus amigos"
+        ]
+      },
+      {
+        "p": "¿Cuántos libros se lleva cada semana?",
+        "opciones": [
+          "2",
+          "1",
+          "5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cp-40",
+    "tipo": "texto",
+    "nivel": 5,
+    "titulo": "La gallina de los huevos de oro",
+    "emoji": "🐔",
+    "texto": "Un granjero tenía una gallina que cada mañana ponía un huevo de oro. Con el tiempo, el granjero se volvió impaciente y pensó: Si adentro tiene mucho oro, voy a sacarlo todo de una vez. Entonces le hizo daño a la gallina, pero adentro no había nada. Desde ese día, se quedó sin gallina y sin huevos de oro.",
+    "preguntas": [
+      {
+        "p": "¿Qué ponía la gallina cada mañana?",
+        "opciones": [
+          "Un huevo de oro",
+          "Un huevo común",
+          "Dos huevos azules"
+        ]
+      },
+      {
+        "p": "¿Por qué el granjero se quedó sin nada?",
+        "opciones": [
+          "Por ser impaciente y querer todo de una vez",
+          "Porque la gallina se escapó",
+          "Porque le robaron los huevos"
+        ]
+      },
+      {
+        "p": "¿Qué nos enseña el cuento?",
+        "opciones": [
+          "Que hay que ser paciente y cuidar lo que tenemos",
+          "Que hay que comer muchos huevos",
+          "Que las gallinas son peligrosas"
+        ]
+      }
+    ]
   }
 ]

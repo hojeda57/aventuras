@@ -162,7 +162,8 @@ function pantallaLeer(t) {
   $("#app").innerHTML = `${cabecera()}
     <article class="bg-white rounded-[2.5rem] shadow-[0_8px_0_0_#e0f2fe] p-space-lg sm:p-space-xl max-w-3xl mx-auto text-center">
       <p class="text-[80px] leading-none">${esc(t.emoji)}</p>
-      <p class="font-headline-md text-headline-md mb-space-md">📖 Leé con atención</p>
+      <p class="font-headline-md text-headline-md">📖 Leé con atención</p>
+      <p class="font-label-lg text-label-lg text-on-surface-variant mb-space-md">Si necesitás ayuda, tocá 🔊 Escuchar</p>
       ${textoHTML(t)}
       <div class="flex flex-col sm:flex-row justify-center gap-space-md mt-space-lg">
         <button id="oir" type="button" class="btn-tactil px-7 py-4 rounded-full bg-secondary-fixed font-headline-sm text-headline-sm shadow-[0_4px_0_0_#89ceff]">🔊 Escuchar</button>
@@ -171,7 +172,6 @@ function pantallaLeer(t) {
     </article>`;
   $("#oir").addEventListener("click", () => { sonido.tap(); hablar(`${t.titulo}. ${t.texto}`); });
   $("#listo").addEventListener("click", () => { sonido.tap(); detener(); siguiente(); });
-  hablar(e.nivel === 1 ? `${t.titulo}. ${t.texto}` : "Leé el cuento con atención. Si necesitás ayuda, tocá escuchar.");
 }
 
 function pantallaPregunta(paso) {
@@ -192,7 +192,6 @@ function pantallaPregunta(paso) {
     </article>`;
   $("#oir").addEventListener("click", () => { sonido.tap(); hablar(q.p); });
   $("#opciones").addEventListener("click", (ev) => responderPregunta(ev, paso));
-  hablar(q.p);
 }
 
 async function responderPregunta(ev, paso) {
@@ -218,7 +217,7 @@ async function responderPregunta(ev, paso) {
   const buena = $('[data-op="0"]');
   buena.classList.add("bg-tertiary-fixed", "border-tertiary-container", "latido");
   $("#estado").innerHTML = `La respuesta era: <b>${esc(paso.q.opciones[0])}</b>`;
-  await hablar(`La respuesta era: ${paso.q.opciones[0].replace(/^\W+\s/u, "")}. ¡La próxima te sale!`);
+  await hablar("Mirá la respuesta correcta, está en verde. ¡La próxima te sale!");
   await registrarFallo(paso.t.id);
 }
 
@@ -315,7 +314,6 @@ function pantallaConsigna(c) {
   $("#oir").addEventListener("click", () => { sonido.tap(); hablar(c.texto); });
   $("#zona").addEventListener("click", (ev) => tocarItem(ev, c));
   $("#listo")?.addEventListener("click", () => comprobarListo(c));
-  if (e.nivel === 1) hablar(c.texto);
 }
 
 function itemsHTML(c) {
@@ -406,7 +404,7 @@ async function falloConsigna(c, b) {
   if (e.errores < 2) {
     $("#estado").textContent = "🧡 Leé otra vez la consigna 👀";
     $("#consigna").classList.add("latido");
-    await hablar(`Casi. Leé otra vez: ${c.texto}`);
+    await hablar("Casi. Leé otra vez la consigna.");
     $("#consigna").classList.remove("latido");
     e.ocupado = false;
     return;

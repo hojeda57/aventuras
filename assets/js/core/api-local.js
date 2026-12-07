@@ -5,7 +5,7 @@ import { verifyAsync } from "../vendor/noble-ed25519.js";
 import { CLAVE_PUBLICA } from "../clave_publica.js";
 
 const RAIZ = new URL("../../../", import.meta.url); // carpeta raíz de la app (donde está index.html)
-const VERSION = "1.7.0";
+const VERSION = "1.7.1";
 const COLECCIONES = ["lectura", "matematicas", "ingles", "billetes", "productos", "tablas", "juegos", "palabras", "problemas", "comprension"];
 const AREAS = { lectura: "lectura", mate: "matematicas", ingles: "ingles", kiosco: "productos", multi: "tablas", pensar: "juegos",
   problemas: "problemas", comprension: "comprension" };
